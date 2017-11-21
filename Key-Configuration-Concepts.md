@@ -32,4 +32,56 @@ Here is the simple example of the Tempest Tools Common Docs for blocks of an arr
 ]
 ```
 
+# Contextual Config
+
+Scribe configs are contextual -- this means that the config block that is pulled and implemented for Scribe features can change depending on what context is set for the request.
+
+Contexts are set on routes, but these trickle down into the Scribe code and passed to the init method of Scribe components.
+
+The Init methods take a path and a fallback. The path is a list of keys in the config to go through to pull the proper block for the request, the fall back is an alternate path that can be used in place of the main path that as passed.
+
+This allows your Scribe components to behave completely differently depending on the context of the request.
+
+Contexts can be anything you like, often they refer to the access level the request expects. For instance, a "guest" context request means that the config that is pulled for the Scribe components is out that should be used for guest users.
+
+You also could have a context for when an api is being accessed from the web/vs a mobile device, and or etc.
+
+Another common context is when you are accessing a resource (generally it's index), but you are accessing it through a parent resource -- for instance getting a list of albums owned by a user.
+
+The skeleton application has examples of many contexts being used.
+
+[tempest-tools-skeleton](https://github.com/tempestwf/tempest-tools-skeleton)
+
+The simplest way to deal with contexts is put them at the top level key in a config, and then reference that top-level key in the route that will be accessing the Scribe components in question.
+
+For instance, this config for a Role Entity has 3 contexts (default, superAdmin, testing):
+
+```
+**
+ * @return array
+ */
+public function getTTConfig(): array
+{
+	return [
+		'default'=>[
+			'read'=>[
+				'permissions'=>[
+					'allowed'=>false
+				]
+			]
+		],
+		'superAdmin'=>[
+			'extends'=>[':default'],
+			'read'=>[
+				'permissions'=>[
+					'allowed'=>true
+				]
+			]
+		],
+		// Below here is for testing purposes only
+		'testing'=>[]
+	];
+}
+
+```
 
