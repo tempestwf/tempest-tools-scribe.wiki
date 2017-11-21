@@ -1,4 +1,3 @@
-# Contextual, Extendable Configurations and More
 Object-based configurations allow a great deal of control over how your developer's configurations are compiled, but they take time and overhead to author and maintain as changes are made. Additionally, they tend to take more lines of code and time to set up then other configuration methods.
 
 INI, YAML, and XML take more lines of code and create unnecessary complications to the author, while also forcing you to write your configurations as static files that can not intelligently adapt to the needs of your project.
