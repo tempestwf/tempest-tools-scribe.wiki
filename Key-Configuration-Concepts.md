@@ -107,7 +107,75 @@ $api->version(
         ]);
     }
 );
-
-
 ```
 
+# Descriptive Array Keys
+
+In some of the configs in Scirbe you will find that the key for entry in the array is simply descriptive.
+
+For instance here is an example of a key used from a config that builds a query for index actions:
+
+```
+'select'=>[
+	'standardSelect'=>'partial u.{id, name, address, job}'
+],
+```
+
+The key "standardSelect" is just a note to the developer about what this part of the query is for.
+
+It has an important second use however, it means that when you extend this config block you can override that piece of the config. For instance, you could disable that part of the select all together:
+
+```
+'select'=>[
+	'standardSelect'=>null
+],
+```
+
+Or you could modify it:
+
+```
+'select'=>[
+	'standardSelect'=>'partial u.{id, name, address}'
+],
+```
+
+These are the reasons that such descriptive keys are used.
+
+# “Permissive” permissions
+
+Config blocks in Scribe often let you set a default value for unspecified blocks underneath it.
+
+Let's say for instance you want to let a front-end request be able to filter the results of an index action with every operator except "like". In most configuration systems you would have to implicetly set a flag for every type of operator, but with Scribe you can simply tell the config block that it should assume the value for any permission not listed is either true or false.
+
+For instance, in this example, you can only filter the username field from the front end if you are using an operator of "eq" (equals):
+
+```
+'permissions'=>[
+	'where'=>[
+		'fields'=>[
+			'username'=>[
+				'permissive'=>false,
+				'operators'=>[ 
+					'eq'=>true
+				]
+			]
+		]
+	]
+]
+```
+
+Permissive settings are always assumed to be "true" unless you specify other words, so for the inverse of the above example (where you can use every operator that isn't "eq" you would use the block:
+
+```
+'permissions'=>[
+	'where'=>[
+		'fields'=>[
+			'username'=>[
+				'operators'=>[ 
+					'eq'=>false
+				]
+			]
+		]
+	]
+]
+```
