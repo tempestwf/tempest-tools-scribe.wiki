@@ -2,11 +2,11 @@ This section describes the key concepts that Scribe configurations use.
 
 # Extendability
 
-All Scribe configs are extendable. This means that any block in your config, can extend 1 or more blocks elsewhere in the config.
+All Scribe configs are extendable. This extendibility means that any block in your config can extend 1 or more blocks elsewhere in the config.
 
 To make a block of your configuration extend another block/s include an 'extends' key. This key's value should be an array, which each element in the array is a string path to another block of the config.
 
-This is handled internally by the Tempest Tools Array Helper functionality:
+This functionality is handled internally by the Tempest Tools Array Helper functionality:
 
 [ArrayHelpers](https://github.com/tempestwf/tempest-tools-common/wiki/ArrayHelpers)
 
@@ -38,13 +38,13 @@ Scribe configs are contextual -- this means that the config block that is pulled
 
 Contexts are set on routes, but these trickle down into the Scribe code and passed to the init method of Scribe components.
 
-The Init methods take a path and a fallback. The path is a list of keys in the config to go through to pull the proper block for the request, the fall back is an alternate path that can be used in place of the main path that as passed.
+The Init methods take a path and a fallback. The path is a list of keys in the config to go through to pull the proper block for the request; the fall back is an alternate path that can be used in place of the main path that as passed.
 
-This allows your Scribe components to behave completely differently depending on the context of the request.
+This functionality allows your Scribe components to behave completely differently depending on the context of the request.
 
-Contexts can be anything you like, often they refer to the access level the request expects. For instance, a "guest" context request means that the config that is pulled for the Scribe components is out that should be used for guest users.
+Contexts can be anything you like; often they refer to the access level the request expects. For instance, a "guest" context request means that the config that is pulled for the Scribe components is out that should be used for guest users.
 
-You also could have a context for when an api is being accessed from the web/vs a mobile device, and or etc.
+You also could have a context for when an API is being accessed from the web vs a mobile device, and, etc.
 
 Another common context is when you are accessing a resource (generally it's index), but you are accessing it through a parent resource -- for instance getting a list of albums owned by a user.
 
@@ -109,9 +109,33 @@ $api->version(
 );
 ```
 
+# ArrayExpressions
+
+Anywhere you can put a value in a Scribe config you could instead use an ArrayExpression. ArrayExpressions are objects which Scribe will internally parse to produce a value. Some of the uses of ArrayExpressions are as follows:
+
+*Reference anything in the shared array helper via a path -- allowing entries in your config that point to other data you have stored.
+*Return strings based on a template -- the template uses path placeholders to reference other data in your shared array helper.
+*Return the result of a Closure -- any array value can be the result of a Closure, allowing you to process at runtime what the value of the array key should be. Closures are automatically passed a wealth of data allowing your code to make well informed decisions about what data to return.
+
+For a guide on ArrayExpressions see the Tempest Tools Common docs:
+
+[ArrayExpressions](https://github.com/tempestwf/tempest-tools-common/wiki/ArrayExpressions)
+
+# Shared array space
+
+When you use an ArrayExpression to reference a "path", you will be setting up your Scribe configs to read data from a shared ArrayObject which your Scribe components share.
+
+These objects provide normalized data about the current request and act as a simple conduit for storage of information that multiple Scribe Components (Such as the Controler, the Repositories, and Entities) will need to be able to access.
+
+The shared ArrayObjects are by default populated by a Middleware you apply to the route, but custom data can be stored there as well.
+
+See the Tempest Tools Common Docs for more details:
+
+[ArrayHelpers](https://github.com/tempestwf/tempest-tools-common/wiki/ArrayHelpers)
+[Laravel-Request-Extractor-Documentation](https://github.com/tempestwf/tempest-tools-common/wiki/Laravel-Request-Extractor-Documentation)
 # Descriptive Array Keys
 
-In some of the configs in Scirbe you will find that the key for entry in the array is simply descriptive.
+In some of the configs in Scribe, you will find that the key for entry in the array is simply descriptive.
 
 For instance here is an example of a key used from a config that builds a query for index actions:
 
@@ -145,7 +169,7 @@ These are the reasons that such descriptive keys are used.
 
 Config blocks in Scribe often let you set a default value for unspecified blocks underneath it.
 
-Let's say for instance you want to let a front-end request be able to filter the results of an index action with every operator except "like". In most configuration systems you would have to implicetly set a flag for every type of operator, but with Scribe you can simply tell the config block that it should assume the value for any permission not listed is either true or false.
+Let's say for instance you want to let a front-end request be able to filter the results of an index action with every operator except "like". In most configuration systems you would have to set a flag for every type of operator implicitly, but with Scribe you can simply tell the config block that it should assume the value for any permission not listed is either true or false.
 
 For instance, in this example, you can only filter the username field from the front end if you are using an operator of "eq" (equals):
 
@@ -202,7 +226,7 @@ Enforce blocks are used to validate user input, to make sure what they entered m
 If the enforce setting is applied to a field on an Entity that is an association, instead of a scalar value, an array should be used. This array will compare each key in the array to the values which are attempting to be set on the association.
 
 
-Example -- name passed to an field must be foo:
+Example -- name passed to a field must be foo:
 
 ```
 'settings'=>[
@@ -243,7 +267,7 @@ Here is a closure that returns false every time:
 
 Mutate blocks take closures which instead of returning true or false, return modified versions of the data that was passed to them. For instance, a mutate block can be placed on a field, this block will then receive information about the field, and can decide to return a different value than the one passed -- this new value will then be used instead of the one that was passed.
 
-Example -- here is a mutate block that sets a field value to 'foobar'
+Example -- here is a mutate block that sets a field value to "foobar".
 
 ```
 'settings'=>[
@@ -253,7 +277,7 @@ Example -- here is a mutate block that sets a field value to 'foobar'
 ]
 ```
 
-## Allowed
+# Allowed
 
 In many places in the configs, you will see an "allowed" key. This pretty self-explanatory -- if set to false it denotes that the type of action it is applied to is not permitted for this config context. An exception will be thrown if a front-end request attempts to do something that is not allowed.
 
@@ -264,5 +288,7 @@ Example -- no create actions allowed:
 	'allowed'=>false
 ]
 ```
+# More Reading
 
+These are the configuration concepts that you will see in more than 1 type of Scribe config, however more specific configuration concepts can be found through out the documentation relating to different types of configurations.
 
