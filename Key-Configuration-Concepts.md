@@ -85,3 +85,29 @@ public function getTTConfig(): array
 
 ```
 
+You then would specify which context should be used for any given route:
+
+```
+$api->version(
+    'V1',
+    [
+        'middleware' => ['basic.extractor', 'prime.controller', 'acl'],
+        'provider'   => 'V1',
+        'permissions' => [ArrayExpressionBuilder::template(PermissionsTemplatesConstants::URI)],
+        'ttPath'=>['superAdmin'],
+        'ttFallback'=>['default'],
+        'configOverrides'=>[],
+    ],
+    function () use ($api)
+    {
+        $api->resources([
+            '/contexts/super-admin/users'=> UserController::class,
+            '/contexts/super-admin/permissions'=>PermissionController::class,
+            '/contexts/super-admin/roles'=>RoleController::class
+        ]);
+    }
+);
+
+
+```
+
