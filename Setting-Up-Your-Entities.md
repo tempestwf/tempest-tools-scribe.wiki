@@ -201,4 +201,124 @@ The value of each key is boolean as to whether or not the assign type is allowed
 * **null** -- (Optional, boolean|null, Defaults to the permissive setting) null assign types tell the system not to assign the entity that is manipulated. This is useful when an entity is already associated with another entity, but you want to interact with that entity any way without calling add or remove methods on the parent entity. Whether or not having no assign type is allowed.
 * **setNull** -- (Optional, boolean|null, Defaults to permissive setting) This assign type sets a field to null.
 
+Example -- a simple assign block might look like this:
 
+```
+'assign'=>[
+	'add'=>true,
+	'remove'=>true,
+	'addSingle'=>true,
+	'removeSingle'=>true,
+],
+```
+
+### chain
+
+This block is assigned to associations in order to dictate what kind of chain type as allowed. A chain type refers to whether or not the request from the front end can create, read, update or delete entities accessed through this association as part of the same request.
+
+The keys in the block related to the 4 chain types (create, read, update, delete) and a boolean value whether or not that chain type is allowed.
+
+* **create** -- (Optional, boolean|null, Defaults to permissive setting)  Create type chaining allowed or not. 
+* **update** -- (Optional, boolean|null, Defaults to permissive setting)  Update type chaining allowed or not. 
+* **delete** -- (Optional, boolean|null, Defaults to permissive setting)  Delete type chaining allowed or not. 
+* **read** -- (Optional, boolean|null, Defaults to permissive setting)  Read type chaining allowed or not. 
+
+Example -- a simple chain block might look like this:
+
+```
+'chain'=>[
+	'read'=>true
+]
+```
+
+### options
+
+The options block is reserved for custom functionality -- it's up to the developer to find uses for this block as they see fit.
+
+# All in one example
+
+Here is a code block that shows an all in one example illustrating the options you can put into an Entity config. Note that the test cases used to set each piece of functionalty is also included (these can be found in the skeleton application).
+
+```
+// This is returned in the getTTConfig method of a entity.
+$entityConfig = [
+    '<string>'=>[ // Context keys may be layered as deep as you like. They are part of the contextual config nature of Scribe. See documentation for more details.
+        '<"create" | "update" | "delete">'=>[ // Optional. Can be null to disable the block. Configs work the same for create, update and delete
+            'extends'=>['<array|null>'], // Optional. An array of string paths to extend from else where in the array. The values from array at the paths specified will be used as defaults for for the config.
+            'allowed'=>'<boolean|null>', // Defaults to true. Whether ot not this type of operation is permitted. Tested in: testAllowedWorks
+            'permissive'=>'<boolean|null>', // Defaults to true. Whether or not to use "permissive" permissions. Permissive true means that we assume that everything is allowed unless specified other wise, and false works in the opposite manner.Tested in: testPermissiveWorks1
+            'settings'=>[ // Optional. Can be null to disable the block. Settings related to the type of operation.
+                'setTo'=>'<array|null>', // Optional. Array of field names with values to set them to, if a field name is an association then an array should be given which will be run on the entity that is associated. Runs on pre-persist. Tested In: testTopLevelSetToAndMutate
+                'enforce'=>'<array|null>', // Optional. Array of field names with values to make sure they match, if a field name is an association then an array should be given which will be run on the entity that is associated. Runs on pre-persist. Tested in: testEnforceTopLevelWorks
+                'closure'=>'<closure|null>', // Optional. A closure to test if the operation should go ahead. Tested in: testTopLevelClosure
+                'mutate'=>'<closure|null>', // Optional. A closure to mutate the entity on pre-persist. Tested In: testTopLevelSetToAndMutate
+                'validate'=>[ // Optional. Can be null to disable the block. Validation settings passed to a validator used on the class. Tested in: testValidatorWorks
+                    'fields'=>[ // Optional. Can be null to disable the block.
+                        '<string>'
+                    ], // if not set the keys from rules will be used instead. By default this works like the fields passed to a Laravel validator.
+                    'rules'=>[
+                        '<string>'=>'<string|null>' // Validator rules. By default these are rules that are used by Laravel validator. The keys are the field names the rules apply to.
+                    ], // Tested in: testValidatorWorks
+                    'messages'=>[ // Optional. Can be null to disable the block.
+                        '<string>'=>'<string|null>'
+                    ], // Custom validator messages to return on failure. By default works with Laravel validator functionality.
+                    'customAttributes'=>[ // Optional. Can be null to disable the block.
+                        '<string>'=>'<string|null>'
+                    ], // Custom attributes to pass to the validator. By default works with Laravel validator functionality.
+                ],
+            ],
+            'toArray'=>[ // Optional. Can be null to disable the block. Settings that dictate how an entity is converted to array.
+                '<string>'=>[ // Can be null to disable the block. Putting in an empty array will just assume get type. Key names that will be returned in the resulting array. If type is get this key must match a field/association name on the entity.
+                    'type'=>'<"get" | "literal" | null>',// Defaults to "get". if "get" then the key is a property but we get it by calling get<Property name>. If 'literal' then a value key must be included, the value key may be a closure that returns a value or a static value.  Tested in: testToArrayBasicFunctionality
+                    'value'=>'<mixed|null>', // Optional. The value to set the key to if it's a literal, a closure or array expression closure may be used.  Tested in: testToArrayBasicFunctionality
+                    'format'=>'<string|null>', // Optional. Format used if this is a date time field. By default sql date format is used.  Tested in: testToArrayBasicFunctionality
+                    'allowLazyLoad'=>'<boolean|null>', // Defaults to false. If true then when a collection is encountered that isn't loaded, during the course of calling a get method, it will be lazy loaded from the db. Be careful because this can cause huge amounts of load if used with out caution.  Tested in: testToArrayBasicFunctionality
+                ]
+            ],
+            'fields'=>[ // Optional. Can be null to disable the block.
+                '<string>'=>[ // Optional. Can be null to disable the block. Field name that the permissions here relate to.
+                    'permissive'=>'<boolean|null>', // Defaults to true. Whether or not to use "permissive" permissions. Permissive true means that we assume that everything is allowed unless specified other wise, and false works in the opposite manner. Tested in: testPermissiveWorks1 / testPermissiveWorks2
+                    'settings'=>[ // Optional. Can be null to disable the block.
+                        'setTo'=>'<mixed|null>', // Optional. A value to set the field to. Tested in: testFastMode2AndLowLevelSetTo
+                        'enforce'=>'<mixed|null>', // Optional. If on a field then we test to make sure the field value being set matches. If on an association then this value should be an array that compares the values to the properties being set on the association. Tested in: testLowLevelEnforce and testLowLevelEnforceOnRelation
+                        'closure'=>'<closure|null>', // Optional. A closure that tests if the operation should be able to continue. Tested in testLowLevelClosure
+                        'mutate'=>'<closure|null>', // Optional. A closure that mutates the values of the field before being committed to the DB. Tested in testLowLevelMutate
+                    ],
+                    'assign'=>[ // Optional. Types of assignment operations that are allowed or disallowed.
+                        'set'=>'<boolean|null>', // Defaults to permissive setting. set<fieldname> method allowed or not. Tested in: testCreateAlbumAndArtistAndAddUserToAlbum
+                        'add'=>'<boolean|null>', // Defaults to permissive setting. add<fieldname> method allowed or not. Tested in: testCreateAlbumAndArtistAndAddUserToAlbum
+                        'remove'=>'<boolean|null>', // Defaults to permissive setting. remove<fieldname> method allowed or not. Tested in: testChainRemove
+                        'setSingle'=>'<boolean|null>', // Defaults to permissive setting. set<fieldname> method allowed or not. Works like set but changes pluralized field names to singular.  Tested in: testCreateAlbumAndArtistAndAddUserToAlbum
+                        'addSingle'=>'<boolean|null>', // Defaults to permissive setting. add<fieldname> method allowed or not. Works like add but changes pluralized field names to singular. Tested in: testCreateAlbumAndArtistAndAddUserToAlbum
+                        'removeSingle'=>'<boolean|null>', // Defaults to permissive setting. remove<fieldname> method allowed or not. Works like remove but changes pluralized field names to singular. Tested in: testChainRemove
+                        'null'=>'<boolean|null>', // Defaults to permissive setting. null assign types tell the system not to assign the entity that is manipulated. This is useful when an entity is already associated with another entity, but you want to interact with that entity any way with out calling add or remove methods on the parent entity. Tested in: testNullAssignType. Whether or not having no assign type is allowed.
+                        'setNull'=>'<boolean|null>' // Defaults to permissive setting. This assign type sets a field to null.
+                    ],
+                    'chain'=>[ // Optional. Types of chaining that are allowed or not
+                        'create'=>'<boolean|null>', // Defaults to permissive setting. Create type chaining allowed or not. Tested in: testCreateAlbumAndArtistAndAddUserToAlbum
+                        'update'=>'<boolean|null>', // Defaults to permissive setting. Update type chaining allowed or not. Tested in: testUpdateWithChainAndEvents
+                        'delete'=>'<boolean|null>', // Defaults to permissive setting. Delete type chaining allowed or not. Tested in: testMultiDeleteAndEvents
+                        'read'=>'<boolean|null>' // Defaults to permissive setting. Read type chaining allowed or not. Tested in: testCreateAlbumAndArtistAndAddUserToAlbum
+                    ]
+                ]
+            ],
+            'options'=>[ // Optional. Can be null to disable the block.
+                '<string>'=>'<mixed|null>', // Reserved for custom use cases
+            ]
+        ],
+        'read'=>[
+            'toArray'=>[ // Optional. Can be null to disable the block. Settings that dictate how an entity is converted to array.
+                '<string>'=>[ // Can be null to disable the block. Putting in an empty array will just assume get type. Key names that will be returned in the resulting array. If type is get this key must match a field/association name on the entity.
+                    'type'=>'<"get" | "literal" | null>',// Defaults to "get". if "get" then the key is a property but we get it by calling get<Property name>. If 'literal' then a value key must be included, the value key may be a closure that returns a value or a static value.  Tested in: testToArrayBasicFunctionality
+                    'value'=>'<mixed|null>', // Optional. The value to set the key to if it's a literal, a closure or array expression closure may be used.  Tested in: testToArrayBasicFunctionality
+                    'format'=>'<string|null>', // Optional. Format used if this is a date time field. By default sql date format is used.  Tested in: testToArrayBasicFunctionality
+                    'allowLazyLoad'=>'<boolean|null>', // Defaults to false. If true then when a collection is encountered that isn't loaded, during the course of calling a get method, it will be lazy loaded from the db. Be careful because this can cause huge amounts of load if used with out caution.  Tested in: testToArrayBasicFunctionality
+                ]
+            ],
+            'options'=>[ // Can be null to disable the block.
+                '<string>'=>'<mixed|null>', // Reserved for custom use cases
+            ]
+        ]
+    ]
+];
+```
