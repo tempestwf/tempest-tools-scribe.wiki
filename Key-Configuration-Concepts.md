@@ -206,44 +206,9 @@ Permissive settings are always assumed to be "true" unless you specify other wor
 
 # Settings blocks
 
-In the Scribe configs, in many places you can put a block with a key of "settings". In settings 4 optional sub-blocks can generally be placed:
-
-## setTo
-
-Used in Entity Configs, setTo blocks are used to set a value to what you specify in the config. For instance, let's say a user is making a request to create a resource that has a field which points to a userId. You could use a setTo block to force the resulting resource to point to a different userId than the one specified.
-
-Here is an example of forcing the name of a resource to always be set to "foo" regardless of what the user requested:
-
-```
-'setTo'=>[
-	'name'=>'foo',
-],
-```
-## enforce
-
-Enforce blocks are used to validate user input, to make sure what they entered matches with what you want them to have entered. It is a bit like setTo except instead of overriding what the user entered it throws an exception (which is preferred, because it doesn't lead to unexpected results the way that the setTo feature can).
-
-If the enforce setting is applied to a field on an Entity that is an association, instead of a scalar value, an array should be used. This array will compare each key in the array to the values which are attempting to be set on the association.
+In the Scribe configs, in many places, you can put a block with a key of "settings". In settings 4 optional sub-blocks can generally be placed:
 
 
-Example -- name passed to a field must be foo:
-
-```
-'settings'=>[
-	'enforce'=>'foo'
-],
-```
-
-
-Example -- name passed to an association must be foo:
-
-```
-'settings'=>[
-	'enforce'=>[
-		'name'=>'foo'
-	]
-],
-```
 ## Closure
 
 A "closure" key should contain a closure. This closure should be called to verify if the required action should take place. Return false from the closure and an exception will automatically be thrown stopping the execution of the request.
