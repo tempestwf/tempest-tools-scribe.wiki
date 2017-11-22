@@ -278,4 +278,10 @@ Here is an example of setting a placeholder value
 	]
 ],
 ```
+
+### fetchJoin (boolean|null, Defaults to true)
+
+This lets you control doctrines fetch join functionality used in Doctrine 2 pagination.
+
+[pagination](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/tutorials/pagination.html)
  
