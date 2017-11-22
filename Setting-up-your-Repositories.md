@@ -217,7 +217,65 @@ Here is an example of a groupBy block:
 	'groupByTest'=>'t.name'
 ],
 ```
-Remeber that groupBy blocks generally should not be used unless you have agregate columns in your select.
+Remeber that groupBy blocks generally should not be used unless you have aggregate columns in your select.
 
+## settings block
 
+The settings block contains settings related to the query. It resides right inside the mode blocks of the config.
+
+Here are the things you can specify in the settings block:
+
+### queryType ("dql" | "sql" | null, Defaults to dql)
+
+If "sql" is used then Doctrine DBAL query is used instead of an ORM query. Design your syntax accordingly.
+
+"sql" type is permitted, but not recommended.
+
+### cache
+
+This block controls the cache settings for the query. Here are the keys you can place in it:
+
+** *queryCacheProfile* -- (\Doctrine\DBAL\Cache\QueryCacheProfile|null, Optional). See Doctrine docs for more information. Used only by SQL queries.
+** *useQueryCache* -- (boolean|null, Optional, Defaults to true) Whether or not use query cache with the query. 
+** *useResultCache* -- (boolean|null, Optional, Defaults to false) Whether or not to use result cache with the query. 
+** *timeToLive* -- (int|null, Optional) The time to live of the cache. 
+** *cacheId* -- (string|null, Optional) A cache id to use for the result cache. 
+
+Here is an example of setting cache settings:
+
+```
+$arrayCache = new ArrayCache();
+...
+'cache'=>[
+	'useQueryCache'=>false,
+	'useResultCache'=>true,
+	'timeToLive'=>777,
+	'cacheId'=>'test_cache_id',
+	'queryCacheDrive' => $arrayCache,
+	'resultCacheDriver' => $arrayCache
+],
+```
+
+### placeholders
+
+Placeholders (also called query parameters) can be placed in the DQL of your query, this block can be used to set their values.
+
+[binding-parameters-to-your-query](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/reference/query-builder.html#binding-parameters-to-your-query)
+
+Multiple blocks can go here with Descriptive Array Keys.
+
+Here are the keys that go on each block:
+
+** *value* -- (mixed) The value of the placeholder.
+** *type* -- (PDO::PARAM_* | \Doctrine\DBAL\Types\Type::* constant | null, Optional) The type of the value. This is optional and while Doctrine supports it doesn't seem necessary or valuable.
+
+Here is an example of setting a placeholder value 
+
+```
+'placeholders'=>[
+	'placeholderTest'=>[
+		'value'=>'some stuff2',
+	]
+],
+```
  
