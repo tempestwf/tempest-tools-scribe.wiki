@@ -169,5 +169,36 @@ You may set the following keys inside of a toArray block to further modify the t
 * **format** -- (Optional, string|null) Format used if this is a date time field. By default sql date format is used.
 * **allowLazyLoad** (Optional, boolean|null, Defaults to false) If true then when a collection is encountered that isn't loaded, during the course of calling a get method, it will be lazy loaded from the db. Be careful because this can cause huge amounts of load if used without caution.
 
+A basic toArray block used to use getters for each field on an Entity might look like the following:
+
+```
+'toArray'=> [
+	'id'=>[],
+	'name'=>[],
+	'releaseDate'=>[],
+	'artist'=>[],
+	'users'=>[],
+]
+```
+
+## fields
+
+The fields block stores information related to specific fields. Standard Scribe config functionality applies here, but there are also 2 unique blocks that can be put in the fields block to control the permissions of the field.
+
+### assign
+
+This block contains a list of keys, which relates to the types of assignments that can be made to this field. Assignment types correspond to methods that can be called on the entity (such as set<field name>, add<field name>, etc).
+
+The value of each key is boolean as to whether or not the assign type is allowed.
+
+
+* **set** -- (Optional, boolean|null, Defaults to permissive setting) set<fieldname> method allowed or not. 
+* **add** -- (Optional, boolean|null, Defaults to permissive setting) add<fieldname> method allowed or not. 
+* **remove** -- (Optional, boolean|null, Defaults to permissive setting) remove<fieldname> method allowed or not. Tested in: testChainRemove
+* **setSingle** -- (Optional, boolean|null, Defaults to permissive setting) set<fieldname> method allowed or not. Works like set but changes pluralized field names to singular.
+* **addSingle** -- (Optional, boolean|null, Defaults to permissive setting) add<fieldname> method allowed or not. Works like add but changes pluralized field names to singular. 
+* **removeSingle** -- (Optional, boolean|null, Defaults to permissive setting) remove<fieldname> method allowed or not. Works like remove but changes pluralized field names to singular. 
+* **null** -- (Optional, boolean|null, Defaults to the permissive setting) null assign types tell the system not to assign the entity that is manipulated. This is useful when an entity is already associated with another entity, but you want to interact with that entity any way without calling add or remove methods on the parent entity. Whether or not having no assign type is allowed.
+* **setNull** -- (Optional, boolean|null, Defaults to permissive setting) This assign type sets a field to null.
 
 
