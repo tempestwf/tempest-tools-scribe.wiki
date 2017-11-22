@@ -25,6 +25,6 @@ The top-level keys in the returned array are generally the Config Contexts. The 
 
 There are 4 modes:
 
-* create -- this means a new Entity is being created
-* read -- this means the Entity is being retrieved but is not being modified
-* update -- this means the Entity is being 
+* **create** -- this means a new Entity is being created
+* **read** -- this means the Entity is being retrieved but is not being modified
+* **update** -- this means the Entity is being 
