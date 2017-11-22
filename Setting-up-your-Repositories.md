@@ -161,6 +161,63 @@ Note that available expressions from the Doctrine expression build are:
 ['andX', 'orX', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'in', 'notIn', 'isNull', 'isNotNull', 'like', 'notLike', 'between' ]
 ```
 
+### leftJoin / innerJoin
+
+Blocks inside the leftJoin and innerJoin block form DQL blocks to control (you guessed it) leftJoins and innerJoins.
+
+Each block for joins may have the following:
+
+** *join* -- (string) A join part of the query, such as <table alias>.<relationship being joined to>. When using a queryType of sql use: <from alias>.<name of table to join too>. IE: t.Albums 
+** *alias* -- (string) The alias the table will be joined as. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+** *conditionType* -- ("ON" | "WITH" | null>) A condition type for the join such as: Expr\Join::WITH. 
+** *condition* -- (string | null, Defaults to "ON") A condition to join on such as x = x.
+** *indexBy* -- (string | null, Optional). Doctrine indexBy functionality. 
+
+Example block
+
+```
+'innerJoin'=>[
+	'innerJoinTest'=>[
+		'join'=>'t.albums',
+		'alias'=>'a',
+		'conditionType'=>Expr\Join::WITH,
+		'condition'=>$expr->eq(1, 1),
+		'indexBy'=>null,
+	]
+],
+```
+
+### orderBy
+
+The blocks in this block are used to build DQL orderBy statements for your query.
+
+The keys in the orderBy blocks contain the following:
+
+** *sort* -- (string|null) The field to be sorted by. 
+** *order* -- ("ASC"|"DESC"|null) The direction to order by. ASC or DESC.
+
+Example orderBy block
+
+```
+'orderBy'=>[
+	'testOrderBy'=>[
+		'sort'=>'t.id',
+		'order'=>'DESC'
+	]
+],
+```
+### groupBy
+
+GroupBys only have a scalar value for each entry in the block. This value is a field too groupBy.
+
+Here is an example of a groupBy block:
+
+```
+'groupBy'=>[
+	'groupByTest'=>'t.name'
+],
+```
+Remeber that groupBy blocks generally should not be used unless you have agregate columns in your select.
 
 
  
