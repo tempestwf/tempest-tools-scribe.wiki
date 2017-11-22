@@ -91,6 +91,8 @@ Enforce blocks are used to validate user input, to make sure what they entered m
 
 If the enforce setting is applied to a field on an Entity that is an association, instead of a scalar value, an array should be used. This array will compare each key in the array to the values which are attempting to be set on the association.
 
+When enforce is placed on setting block that is right below a mode key, then an array should also be used. This array will have each key in the array compared to the values being set to fields on the Entity in order to verify that they are correct.
+
 
 Example -- name passed to a field must be foo:
 
@@ -110,3 +112,30 @@ Example -- name passed to an association must be foo:
 	]
 ],
 ```
+
+Example -- name set on the Entity must be foo:
+
+```
+'settings'=>[
+	'enforce'=>[
+		'name'=>'foo'
+	]
+],
+```
+
+## validate
+
+Validation rules for the entity can be placed here. These rules be run before the Entity is persisted to the database.
+
+By default, this functionality works just like Laravel validators (because it is default powered by it under the hood).
+
+[validation](https://laravel.com/docs/5.5/validation)
+
+Validation rules can only be placed in the settings block below the mode key. They, therefore, will need to be used when LifeCycleEvents are enabled on the Entity (see above).
+
+Validation blocks have the following subkeys:
+
+* **fields** -- (Optional, Linear Array) this is a list of fields on the Entity that will be validated. If omitted (which is recommended) the keys placed on the rules block will be internally copied to act as the fields list.
+* **rules** -- (Associative Array) this is a list of field names as keys, with the Laravel validator options stored as the values of the array.
+* **messages** -- (Optional, Associative Array) this is a list of custom validator messages, see the Laravel validation documentation in the "Customizing The Error Messages" section for more details.
+* **customAttributes** -- (Optional, Associative Array) this is a list of custom attributes, see the Laravel validation documentation in the "Specifying Custom Attributes In Language Files" section for more details.
