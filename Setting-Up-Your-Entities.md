@@ -135,7 +135,39 @@ Validation rules can only be placed in the settings block below the mode key. Th
 
 Validation blocks have the following subkeys:
 
-* **fields** -- (Optional, Linear Array) this is a list of fields on the Entity that will be validated. If omitted (which is recommended) the keys placed on the rules block will be internally copied to act as the fields list.
+* **fields** -- (Optional, Linear Array|null) this is a list of fields on the Entity that will be validated. If omitted (which is recommended) the keys placed on the rules block will be internally copied to act as the fields list.
 * **rules** -- (Associative Array) this is a list of field names as keys, with the Laravel validator options stored as the values of the array.
 * **messages** -- (Optional, Associative Array) this is a list of custom validator messages, see the Laravel validation documentation in the "Customizing The Error Messages" section for more details.
-* **customAttributes** -- (Optional, Associative Array) this is a list of custom attributes, see the Laravel validation documentation in the "Specifying Custom Attributes In Language Files" section for more details.
+* **customAttributes** -- (Optional, Associative Array|null) this is a list of custom attributes, see the Laravel validation documentation in the "Specifying Custom Attributes In Language Files" section for more details.
+
+A simple example might look like this:
+
+```
+'settings'=>[
+	'validate'=>[
+		'rules'=>[
+			'name'=>'required|min:2',
+		],
+		'messages'=>NULL,
+		'customAttributes'=>NULL,
+	],
+],
+```
+
+## toArray
+
+This block goes at the level just below the mode key. In this block you specify how the Entity will be converted to an array representation by Scribe default transformer (used when returning information about Entities that were modified by a request).
+
+This lets you control exactly what data can come back automatically from your requests and how it's displayed.
+
+Every key in the block corresponds to a key that will be returned in the array. If the value is just an array, then a getter will be called on the on the Entity, for a field that matches the name of the key given (IE: a key of name, would call getName()), the value returned will be the value displayed in the resulting array returned from the transformer.
+
+You may set the following keys inside of a toArray block to further modify the toArray transformation behavior.
+
+* **type** -- (Optional, may be: "get" | "literal" | null>, Defaults to "get") If "get" then the key is a property but we get it by calling get<Property name>. If 'literal' then a value key must be included, the value key may be a closure that returns a value or a static value.
+* **value** -- (Optional, mixed|null) The value to set the key to if it's literal, a closure or array expression closure may be used.
+* **format** -- (Optional, string|null) Format used if this is a date time field. By default sql date format is used.
+* **allowLazyLoad** (Optional, boolean|null, Defaults to false) If true then when a collection is encountered that isn't loaded, during the course of calling a get method, it will be lazy loaded from the db. Be careful because this can cause huge amounts of load if used without caution.
+
+
+
