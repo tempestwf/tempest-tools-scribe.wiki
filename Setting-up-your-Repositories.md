@@ -48,6 +48,8 @@ The only mode that truly needs to be managed in the Repository config is "read".
 
 ## query block
 
+This block only goes in the "read" mode.
+
 The query block contains an array that describes a mysql query that will be executed through Doctrine. These query blocks are generally used for the base query for index action requests.
 
 Since the query blocks are extendable and context-sensitive, you can use these blocks to build queries that extend one another to prevent any query logic ever needing to be repeated.
@@ -221,6 +223,8 @@ Remeber that groupBy blocks generally should not be used unless you have aggrega
 
 ## settings block
 
+This block only goes in the "read" mode.
+
 The settings block contains settings related to the query. It resides right inside the mode blocks of the config.
 
 Here are the things you can specify in the settings block:
@@ -286,6 +290,8 @@ This lets you control doctrines fetch join functionality used in Doctrine 2 pagi
 [pagination](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/tutorials/pagination.html)
 
 ## permissions block
+
+This block only goes in the "read" mode.
 
 The permissions block can be used to set permissions for what kinds of requests can come from the front end.
 
@@ -494,6 +500,190 @@ Example
 	]
 ],
 ```
+## create / update / delete modes
 
+The blocks for these modes only have one option:
 
- 
+### prePopulateEntities
+
+This boolean value will turn on and off the internal optimization feature of prePopulateEntities. This is on by default. It will analyze requests from the front end to find the ids of entities, and then it will load those entities from the database using the smallest number of queries possible.
+
+# Example of all options for a repository config
+
+Here an example of all the options that can go into a repository config:
+
+```
+// This is returned in the getTTConfig method of a repository.
+$repoConfig = [
+    '<string>'=>[ // Context keys may be layered as deep as you like. They are part of the contextual config nature of Scribe. See documentation for more details.
+        'extends'=>['<array|null>'], // Optional. An array of string paths to extend from else where in the array. The values from array at the paths specified will be used as defaults for for the config.
+        'read'=>[ // Optional.
+            'query'=>[ // Optional.
+                'select'=>[ // Optional. A list of arbitrary key names with select strings to use in the query. Tested in: testBasicRead
+                    '<string>'=>'<string|null>' //Tested in: testBasicRead
+                ],
+                'from'=>[ // Optional. if not supplied it will be auto generated. A list of arbitrary key names and array keys and values to make a from part of the query. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                    '<string>'=>[ // Optional. Can be null to disable the block. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'className'=>'<string>', // Class name of the Entity associated with the base table from the query. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'alias'=>'<string>', // The alias to use in the from. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'indexBy'=>'<string|null>', // Optional. indexBy functionality of Doctrine. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'append'=>'<boolean|null>' // Defaults to false. Whether or not to ad as an additional from, when you want more than 1 from in the query.  // Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                    ]
+                ],
+                'where'=>[  // Optional. A list of arbitrary key names and strings, or arrays used to make where clauses. Tested in: testGeneralQueryBuilding
+                    '<string>'=>[ // Can be null to disable the block. Tested in: testGeneralQueryBuilding
+                        'type'=>'<"and" | "or" | null>', // If null then it's neither a 'and' or 'or' where clause, other wise it can be set to 'and' or 'or' Tested in: testGeneralQueryBuilding
+                        'value'=>'<string|array>' // Either a string used in the where clause or an array.  If an array of: ['expr'=>'<xpr name>', 'arguments'=>['<arguments, could be another xpr array>']] is used, then all parts will be parsed by the array helper, and corresponding xpr methods will be called with the specified arguments. This is true for all parts of the query //Tested in: testGeneralQueryBuilding
+                    ]
+                ],
+                'having'=>[ // Optional. Works the same as the where section but applied to a having clause. Tested in: testGeneralQueryBuilding
+                    '<string>'=>[ // Optional. Can be null to disable the block. Tested in: testGeneralQueryBuilding
+                        'type'=>'<"and" | "or" | null>', //Tested in: testGeneralQueryBuilding
+                        'value'=>'<string|array>' // Can be an array expression like with the where. Tested in: testGeneralQueryBuilding
+                    ]
+                ],
+                'leftJoin'=>[ // Optional. A list of arbitrary key names and arrays with information about joins for the query. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                    '<string>'=>[ // Optional. Can be null to disable the block. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'join'=>'<string>', // A join part of the query, such as <table alias>.<relationship being joined to>. When using a queryType of sql use: <from alias>.<name of table to join too>. IE: t.Albums //Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'alias'=>'<string>', // The alias the table will be joined as. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'conditionType'=>'<"ON" | "WITH" | null>', // Defaults to "ON". A condition type for the join such as: Expr\Join::WITH. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'condition'=>'<string | null>', // A condition to join on such as x = x. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'indexBy'=>'<string | null>', // Optional. Doctrine indexBy functionality. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                    ]
+                ],
+                'innerJoin'=>[ // Optional. Works the same as the leftJoin block but goes into innerJoin. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                    '<string>'=>[ // Optional. Can be null to disable the block. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'join'=>'<string>', // A join part of the query, such as <table alias>.<relationship being joined to>. When using a queryType of sql use: <from alias>.<name of table to join too>. IE: t.Albums //Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'alias'=>'<string>', // The alias the table will be joined as. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'conditionType'=>'<"ON" | "WITH" | null>', // A condition type for the join such as: Expr\Join::WITH. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'condition'=>'<string | null>', // A condition to join on such as x = x. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                        'indexBy'=>'<string | null>', // Optional. Doctrine indexBy functionality. Tested in: testGeneralQueryBuilding. Sql tested in testSqlQueryFunctionality
+                    ]
+                ],
+                'orderBy'=>[ // Optional. A list of arbitrary key names and arrays with information for building order bys. Tested in: testGeneralQueryBuilding
+                    '<string>'=>[ // Optional. Can be null to disable the block. Tested in: testGeneralQueryBuilding
+                        'sort'=>'<string|null>', // The field to be sorted by. Tested in: testGeneralQueryBuilding
+                        'order'=>'<"ASC"|"DESC"|null>' // The direction to order by. ASC or DESC. Tested in: testGeneralQueryBuilding
+                    ]
+                ],
+                'groupBy'=>[ // Optional. A list of arbitrary key names and a string to used to group by. Tested in: testGeneralQueryBuilding
+                    '<string>'=>'<string|null>' // The field to group by. Tested in: testGeneralQueryBuilding
+                ],
+            ],
+            'settings'=>[ // Optional. Settings related to the query
+                'queryType'=>'<"dql" | "sql" | null>', // Defaults to dql, if sql is used then Doctrine DBAL query is used instead of an ORM query. Design your syntax accordingly. sql tested in testSqlQueryFunctionality
+                'cache'=>[ // Optional. Settings related to cache. Tested in: testGeneralQueryBuilding
+                    'queryCacheProfile'=>'<\Doctrine\DBAL\Cache\QueryCacheProfile|null>',// Optional. See Doctrine docs for more information. Used only by SQL queries.  Tested in testSqlQueryFunctionality
+                    'useQueryCache'=>'<boolean|null>', // Defaults to true. Whether or not use query cache with the query. Can't be properly determined by a test case
+                    'useResultCache'=>'<boolean|null>', // Defaults to false. Whether or not to use result cache with the query. Can't be properly determined by a test case
+                    'timeToLive'=>'<int|null>', // Optional. The time to live of the cache. Tested in: testGeneralQueryBuilding
+                    'cacheId'=>'<string|null>', // Optional. A cache id to use for the result cache. Tested in: testGeneralQueryBuilding
+                    'tagSet'=>[ // Optional. Can be null to disable the block. Future release will include this functionality. This will allow result cache to be tagged with provided tags.
+                        '<string>'=>[
+                            'disjunction'=>'<boolean|null>',
+                            'templates'=>[
+                                '<string>'
+                            ]
+                        ]
+
+                    ]
+                ],
+                'placeholders'=>[ // Optional. A list of arbitrary keys and place holders to inject into the query. Tested in: testGeneralQueryBuilding
+                    '<string>'=>[ // Optional. Can be null to disable the block. Tested in: testGeneralQueryBuilding
+                        'value'=>'<mixed>', //The value of the placeholder. Tested in: testGeneralQueryBuilding
+                        'type'=>'<PDO::PARAM_* | \Doctrine\DBAL\Types\Type::* constant | null>' // Optional. The type of the value. This is optional and while Doctrine supports it it doesn't seem necessary or valuable. Tested in: testGeneralQueryBuilding
+                    ]
+                ],
+                'fetchJoin'=>'<boolean|null>', // Defaults to true. Whether or not when paginating this query requires a fetch join // Tested in: testGeneralDataRetrieval
+            ],
+            'permissions'=>[ // Optional. Permissions information related to the query.
+                'settings'=>[ // Optional. Can be null to disable the block.
+                    'closure'=>'<closure|null>', // Optional. A closure to test if the current query can be allowed to proceed. Tested in testMutateAndClosure
+                    'mutate'=>'<closure|null>', // Optional. A closure to mutate information about the current query before running it. Tested in testMutateAndClosure
+                ],
+                'allowed'=>'<boolean|null>', // Default to true. Whether or not queries are allowed. Tested in testReadPermissions
+                'maxLimit'=>'<int|null>', // Defaults to 100. The maximum number of rows that can be returned at once. Tested in testGeneralDataRetrieval
+                'fixedLimit'=>'<int|null>', // Defaults to null. This can be used to force all returns to have the same number of rows. This is useful when it comes to caching to make sure the same types of pagination are requested every time.  Tested in testFixedLimit
+                'where'=>[ // Optional. Can be null to disable the block. Permissions related to the where part of the query passed from the front end. Tested in testReadPermissions
+                    'permissive'=>'<boolean|null>', // Defaults to true. Whether or not to use "permissive" permissions. Permissive true means that we assume that everything is allowed unless specified other wise, and false works in the opposite manner. Tested in testReadPermissions
+                    'fields'=>[ // Optional. Can be null to disable the block. Permissions related to individual fields. Tested in testReadPermissions
+                        '<string>'=>[ // Optional. Can be null to disable the block. The field name the permissions are related to. Tested in testReadPermissions
+                            'permissive'=>'<boolean|null>', //Defaults to true. Whether or not to use "permissive" permissions. Permissive true means that we assume that everything is allowed unless specified other wise, and false works in the opposite manner.. Tested in testReadPermissions
+                            'settings'=>[ // Optional.
+                                'closure'=>'<closure|null>', // Optional. A closure that tests whether or not the query should be allowed to go forward. Tested in testMutateAndClosure
+                                'mutate'=>'<closure|null>', // Optional. A closure to mutate information related to the field before it is used in the query. Tested in testMutateAndClosure
+                            ],
+                            'operators'=>[ // Optional. Can be null to disable the block. A list of operators that are allowed or disallowed to be used in a filter from the front end.  Tested in testReadPermissions
+                                '<string>'=>'<boolean|null>' // Defaults to permissive setting. An operator name and whether or not it's allowed. Tested in testReadPermissions
+                            ]
+                        ]
+                    ]
+                ],
+                'having'=>[ // Optional. Can be null to disable the block. Works the same as where permissions
+                    'permissive'=>'<boolean|null>', // Defaults to true. Whether or not to use "permissive" permissions. Permissive true means that we assume that everything is allowed unless specified other wise, and false works in the opposite manner. Tested in testReadPermissions
+                    'fields'=>[ // Optional. Can be null to disable the block. Permissions related to individual fields. Tested in testReadPermissions
+                        '<string>'=>[ // Optional. Can be null to disable the block. The field name the permissions are related to. Tested in testReadPermissions
+                            'permissive'=>'<boolean|null>', //Defaults to true. Whether or not to use "permissive" permissions. Permissive true means that we assume that everything is allowed unless specified other wise, and false works in the opposite manner.. Tested in testReadPermissions
+                            'settings'=>[ // Optional.
+                                'closure'=>'<closure|null>', // Optional. A closure that tests whether or not the query should be allowed to go forward. Tested in testMutateAndClosure
+                                'mutate'=>'<closure|null>', // Optional. A closure to mutate information related to the field before it is used in the query. Tested in testMutateAndClosure
+                            ],
+                            'operators'=>[ // Optional. Can be null to disable the block. A list of operators that are allowed or disallowed to be used in a filter from the front end.  Tested in testReadPermissions
+                                '<string>'=>'<boolean|null>' // Defaults to permissive setting. An operator name and whether or not it's allowed. Tested in testReadPermissions
+                            ]
+                        ]
+                    ]
+                ],
+                'orderBy'=>[ // Optional. Can be null to disable the block. Permissions for order by requests from front end.
+                    'permissive'=>'<boolean|null>', // Defaults to true. Whether or not to use "permissive" permissions. Permissive true means that we assume that everything is allowed unless specified other wise, and false works in the opposite manner. Tested in testReadPermissions2 and testReadPermissions3
+                    'fields'=>[ // Optional. Can be null to disable the block.
+                        '<string>'=>[ // Optional. Can be null to disable the block. The field name the permissions relate to. Tested in testReadPermissions2 and testReadPermissions3
+                            'permissive'=>'<boolean|null>', // Defaults to true. Whether or not to use "permissive" permissions. Permissive true means that we assume that everything is allowed unless specified other wise, and false works in the opposite manner. Tested in testReadPermissions2 and testReadPermissions3
+                            'settings'=>[ // Optional.
+                                'closure'=>'<closure|null>', // Optional. A closure that tests whether or not the query should be allowed to go forward. Tested in testMutateAndClosure
+                                'mutate'=>'<closure|null>', // Optional. A closure to mutate information related to the field before it is used in the query. Tested in testMutateAndClosure and testMutateUsed
+                            ],
+                            'directions'=>[ // Optional. A list of directions that are allowed or not allowed. Tested in testReadPermissions2 and testReadPermissions3
+                                '<"ASC" | "DESC">'=>'<boolean|null>' // Defaults to permissive setting. Whether or not the direction is allowed. Tested in testReadPermissions2 and testReadPermissions3
+                            ]
+                        ]
+                    ]
+                ],
+                'groupBy'=>[ // Optional. Can be null to disable the block. Permissions for group by requests from front end. Tested in testReadPermissions2 and testReadPermissions3
+                    'permissive'=>'<boolean|null>', // Defaults to true. Whether or not to use "permissive" permissions. Permissive true means that we assume that everything is allowed unless specified other wise, and false works in the opposite manner. Tested in testReadPermissions2 and testReadPermissions3
+                    'fields'=>[ // Optional. Can be null to disable the block. Tested in testReadPermissions2 and testReadPermissions3
+                        '<string>'=>[ // Optional. Can be null to disable the block. The field name the permissions relate to. Tested in testReadPermissions2 and testReadPermissions3
+                            'allowed'=>'<boolean|null>', // Defaults to permissive setting. Whether or group by for this field is allowed. Tested in testReadPermissions2 and testReadPermissions3
+                            'settings'=>[ // Optional.
+                                'closure'=>'<closure|null>', // Optional. A closure that tests whether or not the query should be allowed to go forward. Tested in testMutateAndClosure
+                                'mutate'=>'<closure|null>', // Optional. A closure to mutate information related to the field before it is used in the query. Tested in testMutateAndClosure and testMutateUsed
+                            ]
+                        ]
+                    ]
+                ],
+                'placeholders'=>[ // Optional. Can be null to disable the block. Permissions for placeholders requests from front end.
+                    'permissive'=>'<boolean|null>', // Defaults to true. Whether or not to use "permissive" permissions. Permissive true means that we assume that everything is allowed unless specified other wise, and false works in the opposite manner. Tested in testReadPermissions2 and testReadPermissions3
+                    'placeholderNames'=>[ // Optional. Tested in testReadPermissions2 and testReadPermissions3
+                        '<string>'=>[ // Optional. Can be null to disable the block. The name of the placeholder passed from the front end that permission relates too. Tested in testReadPermissions2 and testReadPermissions3
+                            'allowed'=>'<boolean|null>', // Defaults to permissive setting. Whether or not use of this placeholder by the front end is allowed. Tested in testReadPermissions2 and testReadPermissions3
+                            'settings'=>[ // Optional.
+                                'closu4re'=>'<closure|null>', // Optional. A closure that tests whether or not the query should be allowed to go forward. Tested in testMutateAndClosure
+                                'mutate'=>'<closure|null>', // Optional. A closure to mutate information related to the placeholder before it is used in the query. Tested in testMutateAndClosure and testMutateUsed
+                            ]
+                        ]
+                    ]
+                ],
+            ]
+        ],
+        'create'=>[ // Optional. Can be null to disable the block.
+            'prePopulateEntities'=>'<boolean|null>' // Defaults to true, if true entities referenced in the params passed to CUD methods will be pre fetched using the minimum number of queries. // Tested in testPrePopulate
+        ],
+        'update'=>[ // Optional. Can be null to disable the block.
+            'prePopulateEntities'=>'<boolean|null>' // Defaults to true, if true entities referenced in the params passed to CUD methods will be pre fetched using the minimum number of queries. // Tested in testPrePopulate
+        ],
+        'delete'=>[ // Optional. Can be null to disable the block.
+            'prePopulateEntities'=>'<boolean|null>' // Defaults to true, if true entities referenced in the params passed to CUD methods will be pre fetched using the minimum number of queries. // Tested in testPrePopulate
+        ]
+    ]
+];
+```
