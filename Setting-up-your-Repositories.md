@@ -667,7 +667,7 @@ $repoConfig = [
                         '<string>'=>[ // Optional. Can be null to disable the block. The name of the placeholder passed from the front end that permission relates too. Tested in testReadPermissions2 and testReadPermissions3
                             'allowed'=>'<boolean|null>', // Defaults to permissive setting. Whether or not use of this placeholder by the front end is allowed. Tested in testReadPermissions2 and testReadPermissions3
                             'settings'=>[ // Optional.
-                                'closu4re'=>'<closure|null>', // Optional. A closure that tests whether or not the query should be allowed to go forward. Tested in testMutateAndClosure
+                                'closure'=>'<closure|null>', // Optional. A closure that tests whether or not the query should be allowed to go forward. Tested in testMutateAndClosure
                                 'mutate'=>'<closure|null>', // Optional. A closure to mutate information related to the placeholder before it is used in the query. Tested in testMutateAndClosure and testMutateUsed
                             ]
                         ]
@@ -684,6 +684,105 @@ $repoConfig = [
         'delete'=>[ // Optional. Can be null to disable the block.
             'prePopulateEntities'=>'<boolean|null>' // Defaults to true, if true entities referenced in the params passed to CUD methods will be pre fetched using the minimum number of queries. // Tested in testPrePopulate
         ]
+    ]
+];
+```
+
+# Options
+
+Aside from the options you put in the config for a repository, there are also high level options that can be set on the "options" property of every repository.
+
+These options can also be passed into the "create", "read", "update" and "delete" calls to reach repository.
+
+Here is an example of setting the options property on a repo (default options shows.)
+
+```
+/**
+ * Default options for a repository
+ * @var array|NULL $options;
+ */
+protected $options = [
+	'paginate'=>true,
+	'hydrate'=>true,
+	'hydrationType'=>Query::HYDRATE_ARRAY,
+	'transaction'=>true,
+	'entitiesShareConfigs'=>true,
+	'flush'=>true,
+	'clearPrePopulatedEntitiesOnFlush'=>true
+];
+```
+
+Option overrides can be set on the config for a controller as well, or passed directly to the methods "create", "read", "update" and "delete" of the repository if you are calling them directly.
+
+Here is a break down of the options that can be set on a repository. Keep in mind that many of these have the same name as "settings" for a query. 
+
+Options override values stored in a "settings" block for a query.
+
+Here is a list of the available options
+** *paginate* -- (boolean|null>', // Defaults to true. Whether or not paginate the results of a query. Tested in: testGeneralDataRetrieval
+** *fetchJoin* -- (boolean|null>', // Defaults to true. Whether or not to use a fetch join on a paginated query result. Tested in: testGeneralDataRetrieval
+** *hydrate* -- (boolean|null>', // Defaults to true. Whether or not to hydrate the results of a query. If false then the query object and info about the query is returned instead by the repo. Tested in: testGeneralDataRetrieval
+** *hydrationType* -- (Doctrine\ORM\Query::* constant|null>', // Defaults to: Query::HYDRATE_ARRAY. The hydration type for result sets. Tested in: testGeneralDataRetrieval
+** *placeholders* -- (Optional. Can be null to disable the block. Permissions for placeholders requests from front end.
+	'<string>'=>[  // Optional. Can be null to disable the block. Keys of placeholders to inject into queries. Tested in: testGeneralDataRetrieval
+		'value'=>'<mixed>', // The value of the placeholder
+		'type'=>'<PDO::PARAM_* | \Doctrine\DBAL\Types\Type::* constant | null>' // Optional. type of the placeholders.
+	]
+],
+** *queryCacheProfile* -- (\Doctrine\DBAL\Cache\QueryCacheProfile|null, Optional) See Doctrine docs for more details.  Used only by SQL queries. Use a QueryCacheProfile object
+** *queryCacheDrive* -- (\Doctrine\Common\Cache\Cache|null, Optional) Query cache driver, see Doctrine docs for more details. Tested in: testGeneralQueryBuilding
+** *resultCacheDrive* -- (\Doctrine\Common\Cache\Cache|null>, Optional) Result cache driver, see Doctrine docs for more details. Tested in: testGeneralQueryBuilding
+** *allowCache* -- (boolean|null>, Optional) Whether or not to allow cache. Tested in: testGeneralQueryBuilding
+** *cacheId* -- (string|null>, Optional) An optional cache id to use for the result cache. Tested in: testGeneralQueryBuilding
+** *useQueryCache* -- (<boolean|null, Defaults to true) Whether ot not to use query cache. Tested in: testGeneralQueryBuilding
+** *useResultCache* -- (boolean|null, Defaults to false) Whether or not to use result cache. Tested in: testGeneralQueryBuilding
+** *timeToLive* -- (int|null>, Optional) Time to live of the cache. Tested in: testGeneralQueryBuilding
+** *tagSet* -- (array|null>, Optional) In a future version you can pass in cache tags to assign to the result cache. Not yet implemented
+** *transaction* -- (boolean|null, Defaults to true) Whether ot not to process the database interactions as part of a transaction that will roll back on failure. Tested in testMultiAddAndChain
+** *entitiesShareConfigs* -- (boolean|null, Defaults to true) If turned on like entities will share configs, mildly speeding up execution times. Tested in testMultiAddAndChain
+** *flush* -- (boolean|null, Defaults to true) Whether or not to flush to the db at the end of call to Create, Read, Update, or Delete. Tested in testMultiAddAndChain
+** *batchMax* -- (int|null, Optional) The maximum number of arrays that can be passed to a Create, Update or Delete method. Used for stopping requests that are to large. Tested in testMaxBatch
+** *queryMaxParams* -- (int|null, Optional) The maximum number of query params that can be passed to a Read method. Used for stopping requests that are to large. Tested in testGeneralDataRetrieval
+** *maxLimit* -- (int|null, Defaults to 100) The maximum number of rows that can be returned at a time. Tested in testGeneralDataRetrieval
+** *prePopulateEntities* -- (boolean|null, Defaults to true) if true entities referenced in the params passed to CUD methods will be pre fetched using the minimum number of queries. // Tested in testPrePopulate
+** *clearPrePopulatedEntitiesOnFlush* -- (boolean|null, Defaults to true) whether or not when a flush occurred the pre populated entities should be cleared. Tested in testPrePopulate
+** *fixedLimit* -- (boolean|null, Defaults to false) This can be used to force all returns to have the same number of rows. This is useful when it comes to caching to make sure the same types pagination are requested every time. Tested in testFixedLimit
+
+
+Here is the list as the example appears in the code:
+
+```
+// Note: all options override query level options with the same names
+$backendOptionsForRepo = [
+    'options'=>[
+        'paginate'=>'<boolean|null>', // Defaults to true. Whether or not paginate the results of a query. Tested in: testGeneralDataRetrieval
+        'fetchJoin'=>'<boolean|null>', // Defaults to true. Whether or not to use a fetch join on a paginated query result. Tested in: testGeneralDataRetrieval
+        'hydrate'=>'<boolean|null>', // Defaults to true. Whether or not to hydrate the results of a query. If false then the query object and info about the query is returned instead by the repo. Tested in: testGeneralDataRetrieval
+        'hydrationType'=>'<Doctrine\ORM\Query::* constant|null>', // Defaults to: Query::HYDRATE_ARRAY. The hydration type for result sets. Tested in: testGeneralDataRetrieval
+        'placeholders'=>[ // Optional. Can be null to disable the block. Permissions for placeholders requests from front end.
+            '<string>'=>[  // Optional. Can be null to disable the block. Keys of placeholders to inject into queries. Tested in: testGeneralDataRetrieval
+                'value'=>'<mixed>', // The value of the placeholder
+                'type'=>'<PDO::PARAM_* | \Doctrine\DBAL\Types\Type::* constant | null>' // Optional. type of the placeholders.
+            ]
+        ],
+        'queryCacheProfile'=>'<\Doctrine\DBAL\Cache\QueryCacheProfile|null>', // Optional. See Doctrine docs for more details.  Used only by SQL queries. Use a QueryCacheProfile object
+        'queryCacheDrive'=>'<\Doctrine\Common\Cache\Cache|null>', // Optional. Query cache driver, see Doctrine docs for more details. Tested in: testGeneralQueryBuilding
+        'resultCacheDrive'=>'<\Doctrine\Common\Cache\Cache|null>', // Optional. Result cache driver, see Doctrine docs for more details. Tested in: testGeneralQueryBuilding
+        'allowCache'=>'<boolean|null>', // Optional. Whether or not to allow cache. Tested in: testGeneralQueryBuilding
+        'cacheId' => '<string|null>', // Optional. An optional cache id to use for the result cache. Tested in: testGeneralQueryBuilding
+        'useQueryCache' => '<boolean|null>', // Defaults to true. Whether ot not to use query cache. Tested in: testGeneralQueryBuilding
+        'useResultCache' => '<boolean|null>', // Defaults to false. Whether or not to use result cache. Tested in: testGeneralQueryBuilding
+        'timeToLive' => '<int|null>',// Optional. Time to live of the cache. Tested in: testGeneralQueryBuilding
+        'tagSet' => '<array|null>', // Optional. In a future version you can pass in cache tags to assign to the result cache. Not yet implemented
+        'transaction'=>'<boolean|null>', // Defaults to true. Whether ot not to process the database interactions as part of a transaction that will roll back on failure. Tested in testMultiAddAndChain
+        'entitiesShareConfigs'=>'<boolean|null>', // Defaults to true. If turned on like entities will share configs, mildly speeding up execution times. Tested in testMultiAddAndChain
+        'flush' => '<boolean|null>', // Defaults to true. Whether or not to flush to the db at the end of call to Create, Read, Update, or Delete. Tested in testMultiAddAndChain
+        'batchMax' => '<int|null>', // Optional. The maximum number of arrays that can be passed to a Create, Update or Delete method. Used for stopping requests that are to large. Tested in testMaxBatch
+        'queryMaxParams' => '<int|null>', // Optional. The maximum number of query params that can be passed to a Read method. Used for stopping requests that are to large. Tested in testGeneralDataRetrieval
+        'maxLimit' => '<int|null>', // Defaults to 100. The maximum number of rows that can be returned at a time. Tested in testGeneralDataRetrieval
+        'prePopulateEntities'=>'<boolean|null>', // Defaults to true, if true entities referenced in the params passed to CUD methods will be pre fetched using the minimum number of queries. // Tested in testPrePopulate
+        'clearPrePopulatedEntitiesOnFlush'=>'<boolean|null>', // Defaults to true. whether or not when a flush occurred the pre populated entities should be cleared. Tested in testPrePopulate
+        'fixedLimit'=>'<boolean|null>'  // Defaults to false. This can be used to force all returns to have the same number of rows. This is useful when it comes to caching to make sure the same types pagination are requested every time. Tested in testFixedLimit
     ]
 ];
 ```
