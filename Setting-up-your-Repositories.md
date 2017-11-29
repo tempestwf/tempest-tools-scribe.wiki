@@ -729,13 +729,13 @@ Here is a list of the available options:
 * *placeholders* -- (Optional) Can be null to disable the block. Permissions for placeholders requests from front end.
 * *queryCacheProfile* -- (\Doctrine\DBAL\Cache\QueryCacheProfile|null, Optional) See Doctrine docs for more details.  Used only by SQL queries. Use a QueryCacheProfile object
 * *queryCacheDrive* -- (\Doctrine\Common\Cache\Cache|null, Optional) Query cache driver, see Doctrine docs for more details. 
-* *resultCacheDrive* -- (\Doctrine\Common\Cache\Cache|null>, Optional) Result cache driver, see Doctrine docs for more details. 
-* *allowCache* -- (boolean|null>, Optional) Whether or not to allow cache. 
-* *cacheId* -- (string|null>, Optional) An optional cache id to use for the result cache. 
-* *useQueryCache* -- (<boolean|null, Defaults to true) Whether ot not to use query cache. 
-* *useResultCache* -- (boolean|null, Defaults to false) Whether or not to use result cache. 
-* *timeToLive* -- (int|null>, Optional) Time to live of the cache. 
-* *tagSet* -- (array|null>, Optional) In a future version you can pass in cache tags to assign to the result cache. Not yet implemented
+* *resultCacheDrive* -- (\Doctrine\Common\Cache\Cache|null, Optional) Result cache driver, see Doctrine docs for more details. 
+* *allowCache* -- (boolean|null, Optional) Whether or not to allow cache. 
+* *cacheId* -- (string|null, Optional) An optional cache id to use for the result cache. 
+* *useQueryCache* -- (boolean|null, Defaults to true) Whether ot not to use query cache. 
+* *useResultCache* -- boolean|null, Defaults to false) Whether or not to use result cache. 
+* *timeToLive* -- (int|null, Optional) Time to live of the cache. 
+* *tagSet* -- (array|null, Optional) In a future version you can pass in cache tags to assign to the result cache. Not yet implemented
 * *transaction* -- (boolean|null, Defaults to true) Whether ot not to process the database interactions as part of a transaction that will roll back on failure. 
 * *entitiesShareConfigs* -- (boolean|null, Defaults to true) If turned on like entities will share configs, mildly speeding up execution times. 
 * *flush* -- (boolean|null, Defaults to true) Whether or not to flush to the db at the end of call to Create, Read, Update, or Delete. 
