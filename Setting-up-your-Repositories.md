@@ -721,30 +721,30 @@ Options override values stored in a "settings" block for a query.
 Here is a list of the available options:
 
 
-** *paginate* -- (boolean|null, Defaults to true) Whether or not paginate the results of a query.
-** *fetchJoin* -- (boolean|null, Defaults to true) Whether or not to use a fetch join on a paginated query result.
-** *hydrate* -- (boolean|null, Defaults to true) Whether or not to hydrate the results of a query. If false then the query object and info about the query is returned instead by the repo.
-** *hydrationType* -- (Doctrine\ORM\Query::* constant|null, Defaults to: Query::HYDRATE_ARRAY) The hydration type for result sets.
-** *placeholders* -- (Optional) Can be null to disable the block. Permissions for placeholders requests from front end.
-** *queryCacheProfile* -- (\Doctrine\DBAL\Cache\QueryCacheProfile|null, Optional) See Doctrine docs for more details.  Used only by SQL queries. Use a QueryCacheProfile object
-** *queryCacheDrive* -- (\Doctrine\Common\Cache\Cache|null, Optional) Query cache driver, see Doctrine docs for more details. 
-** *resultCacheDrive* -- (\Doctrine\Common\Cache\Cache|null>, Optional) Result cache driver, see Doctrine docs for more details. 
-** *allowCache* -- (boolean|null>, Optional) Whether or not to allow cache. 
-** *cacheId* -- (string|null>, Optional) An optional cache id to use for the result cache. 
-** *useQueryCache* -- (<boolean|null, Defaults to true) Whether ot not to use query cache. 
-** *useResultCache* -- (boolean|null, Defaults to false) Whether or not to use result cache. 
-** *timeToLive* -- (int|null>, Optional) Time to live of the cache. 
-** *tagSet* -- (array|null>, Optional) In a future version you can pass in cache tags to assign to the result cache. Not yet implemented
-** *transaction* -- (boolean|null, Defaults to true) Whether ot not to process the database interactions as part of a transaction that will roll back on failure. 
-** *entitiesShareConfigs* -- (boolean|null, Defaults to true) If turned on like entities will share configs, mildly speeding up execution times. 
-** *flush* -- (boolean|null, Defaults to true) Whether or not to flush to the db at the end of call to Create, Read, Update, or Delete. 
-** *batchMax* -- (int|null, Optional) The maximum number of arrays that can be passed to a Create, Update or Delete method. Used for stopping requests that are to large. 
-** *queryMaxParams* -- (int|null, Optional) The maximum number of query params that can be passed to a Read method. Used for stopping requests that are to large. 
-** *maxLimit* -- (int|null, Defaults to 100) The maximum number of rows that can be returned at a time. Tested in testGeneralDataRetrieval
-** *prePopulateEntities* -- (boolean|null, Defaults to true) if true entities referenced in the params passed to CUD methods will be pre fetched using the minimum number of queries. 
-** *clearPrePopulatedEntitiesOnFlush* -- (boolean|null, Defaults to true) whether or not when a flush occurred the pre populated entities should be cleared. 
-** *fixedLimit* -- (boolean|null, Defaults to false) This can be used to force all returns to have the same number of rows. This is useful when it comes to caching to make sure the same types pagination are requested every time. 
 
+* *paginate* -- (boolean|null, Defaults to true) Whether or not paginate the results of a query.
+* *fetchJoin* -- (boolean|null, Defaults to true) Whether or not to use a fetch join on a paginated query result.
+* *hydrate* -- (boolean|null, Defaults to true) Whether or not to hydrate the results of a query. If false then the query object and info about the query is returned instead by the repo.
+* *hydrationType* -- (Doctrine\ORM\Query::* constant|null, Defaults to: Query::HYDRATE_ARRAY) The hydration type for result sets.
+* *placeholders* -- (Optional) Can be null to disable the block. Permissions for placeholders requests from front end.
+* *queryCacheProfile* -- (\Doctrine\DBAL\Cache\QueryCacheProfile|null, Optional) See Doctrine docs for more details.  Used only by SQL queries. Use a QueryCacheProfile object
+* *queryCacheDrive* -- (\Doctrine\Common\Cache\Cache|null, Optional) Query cache driver, see Doctrine docs for more details. 
+* *resultCacheDrive* -- (\Doctrine\Common\Cache\Cache|null>, Optional) Result cache driver, see Doctrine docs for more details. 
+* *allowCache* -- (boolean|null>, Optional) Whether or not to allow cache. 
+* *cacheId* -- (string|null>, Optional) An optional cache id to use for the result cache. 
+* *useQueryCache* -- (<boolean|null, Defaults to true) Whether ot not to use query cache. 
+* *useResultCache* -- (boolean|null, Defaults to false) Whether or not to use result cache. 
+* *timeToLive* -- (int|null>, Optional) Time to live of the cache. 
+* *tagSet* -- (array|null>, Optional) In a future version you can pass in cache tags to assign to the result cache. Not yet implemented
+* *transaction* -- (boolean|null, Defaults to true) Whether ot not to process the database interactions as part of a transaction that will roll back on failure. 
+* *entitiesShareConfigs* -- (boolean|null, Defaults to true) If turned on like entities will share configs, mildly speeding up execution times. 
+* *flush* -- (boolean|null, Defaults to true) Whether or not to flush to the db at the end of call to Create, Read, Update, or Delete. 
+* *batchMax* -- (int|null, Optional) The maximum number of arrays that can be passed to a Create, Update or Delete method. Used for stopping requests that are to large. 
+* *queryMaxParams* -- (int|null, Optional) The maximum number of query params that can be passed to a Read method. Used for stopping requests that are to large. 
+* *maxLimit* -- (int|null, Defaults to 100) The maximum number of rows that can be returned at a time. Tested in testGeneralDataRetrieval
+* *prePopulateEntities* -- (boolean|null, Defaults to true) if true entities referenced in the params passed to CUD methods will be pre fetched using the minimum number of queries. 
+* *clearPrePopulatedEntitiesOnFlush* -- (boolean|null, Defaults to true) whether or not when a flush occurred the pre populated entities should be cleared. 
+* *fixedLimit* -- (boolean|null, Defaults to false) This can be used to force all returns to have the same number of rows. This is useful when it comes to caching to make sure the same types pagination are requested every time. 
 
 Here is the list as the example appears in the code:
 
