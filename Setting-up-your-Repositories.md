@@ -284,4 +284,107 @@ Here is an example of setting a placeholder value
 This lets you control doctrines fetch join functionality used in Doctrine 2 pagination.
 
 [pagination](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/tutorials/pagination.html)
+
+## permissions block
+
+The permissions block can be used to set permissions for what kinds of requests can come from the front end.
+
+### settings
+
+The settings key can be applied in 6 places.
+
+* At the level right below the mode
+* inside the individual field block for each field, in the permissions for each part of the query (where, having, orderBy, groupBy, placeholders).
+
+
+Settings have the universal Scribe features that are described here:
+
+[Key-Configuration-Concepts](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts)
+
+Here is an example block used for testing purposes with the settings shown at the highest level inside the mode.
+
+```
+'testTopLevelMutateAndClosure'=>[
+	'extends'=>[':default'],
+	'read'=>[
+		'permissions'=>[
+			'settings'=>[
+				'mutate'=>ArrayExpressionBuilder::closure(function () {
+					return [null, ['iAm'=>'a mutant']];
+				}),
+				'closure'=>ArrayExpressionBuilder::closure(function ($extra) {
+					return !$extra['settings']['iAm'] === 'a mutant';
+				})
+			]
+		]
+	]
+],
+```
+
+Here is an example of the settings block for permissions used in all other places.
+
+```
+'testMutateAndClosure'=>[
+	'extends'=>[':default'],
+	'read'=>[
+		'permissions'=>[
+			'where'=>[
+				'fields'=>[
+					't.name'=>[
+						'settings'=>[
+							'mutate'=>$mutate,
+							'closure'=>$closure,
+						]
+					],
+				]
+			],
+			'having'=>[
+				'fields'=>[
+					't.name'=>[
+						'settings'=>[
+							'mutate'=>$mutate,
+							'closure'=>$closure,
+						]
+					],
+				]
+			],
+			'orderBy'=>[
+				'fields'=>[
+					't.name'=>[
+						'settings'=>[
+							'mutate'=>$mutate,
+							'closure'=>$closure,
+						]
+					],
+				]
+			],
+			'groupBy'=>[
+				'fields'=>[
+					't.name'=>[
+						'settings'=>[
+							'mutate'=>$mutate,
+							'closure'=>$closure,
+						]
+					]
+				]
+			],
+			'placeholders'=>[
+				'placeholderNames'=>[
+					'test'=>[
+						'settings'=>[
+							'mutate'=>$mutate,
+							'closure'=>$closure,
+						]
+					],
+				]
+			],
+		]
+	]
+],
+```
+
+
+
+
+
  
