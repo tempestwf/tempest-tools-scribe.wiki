@@ -445,6 +445,55 @@ Example:
 ],
 ```
 
+### orderBy
+
+orderBy works identically to the where / having block except instead of an "operators" block, it has an "directions" block. In the directions block the keys are either: "ASC" | "DESC" and a boolean value as to whether or not it's allowed.
+
+Example:
+
+```
+'orderBy'=>[
+	'fields'=>[
+		't.name'=>[
+			'directions'=>[
+				'ASC'=>false
+			]
+		],
+	]
+],
+```
+
+### groupBy
+
+groupBy is a simpler block than the others. It's fields list only has a settings block and an "allowed" setting, which determines if the field that the block relates to is allowed to be grouped by on.
+
+Example:
+
+```
+'groupBy'=>[
+	'fields'=>[
+		't.name'=>[
+			'allowed'=>false
+		],
+	]
+],
+```
+
+### placeholders
+
+placeholders sets permissions for what query placeholders the front end can set values too. It works just like the groupBy permissions block, with the key being the name of the placeholder.
+
+Example
+
+```
+'placeholders'=>[
+	'placeholderNames'=>[
+		'test'=>[
+			'allowed'=>false
+		],
+	]
+],
+```
 
 
  
