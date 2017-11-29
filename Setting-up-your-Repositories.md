@@ -719,11 +719,12 @@ Here is a break down of the options that can be set on a repository. Keep in min
 Options override values stored in a "settings" block for a query.
 
 Here is a list of the available options
-** *paginate* -- (boolean|null>', // Defaults to true. Whether or not paginate the results of a query. Tested in: testGeneralDataRetrieval
-** *fetchJoin* -- (boolean|null>', // Defaults to true. Whether or not to use a fetch join on a paginated query result. Tested in: testGeneralDataRetrieval
-** *hydrate* -- (boolean|null>', // Defaults to true. Whether or not to hydrate the results of a query. If false then the query object and info about the query is returned instead by the repo. Tested in: testGeneralDataRetrieval
-** *hydrationType* -- (Doctrine\ORM\Query::* constant|null>', // Defaults to: Query::HYDRATE_ARRAY. The hydration type for result sets. Tested in: testGeneralDataRetrieval
-** *placeholders* -- (Optional. Can be null to disable the block. Permissions for placeholders requests from front end.
+
+** *paginate* -- (boolean|null, Defaults to true) Whether or not paginate the results of a query. Tested in: testGeneralDataRetrieval
+** *fetchJoin* -- (boolean|null, Defaults to true) Whether or not to use a fetch join on a paginated query result. Tested in: testGeneralDataRetrieval
+** *hydrate* -- (boolean|null, Defaults to true) Whether or not to hydrate the results of a query. If false then the query object and info about the query is returned instead by the repo. Tested in: testGeneralDataRetrieval
+** *hydrationType* -- (Doctrine\ORM\Query::* constant|null, Defaults to: Query::HYDRATE_ARRAY) The hydration type for result sets. Tested in: testGeneralDataRetrieval
+** *placeholders* -- (Optional) Can be null to disable the block. Permissions for placeholders requests from front end.
 	'<string>'=>[  // Optional. Can be null to disable the block. Keys of placeholders to inject into queries. Tested in: testGeneralDataRetrieval
 		'value'=>'<mixed>', // The value of the placeholder
 		'type'=>'<PDO::PARAM_* | \Doctrine\DBAL\Types\Type::* constant | null>' // Optional. type of the placeholders.
