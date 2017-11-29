@@ -383,7 +383,67 @@ Here is an example of the settings block for permissions used in all other place
 ],
 ```
 
+### allowed
 
+This goes just inside the permissions block.
+
+allowed defaults to true. This block lets you turn on and off the access to the mode. In other words, if you put a **'allowed'=>false** in your permissions block for "read", then read requests are not allowed in this config context.
+
+### maxLimit
+
+This goes just inside the permissions block.
+
+maxLimit defaults to 100. This is the maximum number of rows that a read query can return at a time. If more is requested with a higher limit and offset from the front end, an error will be thrown.
+
+### fixedLimit
+
+This goes just inside the permissions block.
+
+fixedLimit defaults to null. If a fixedLimit is set then limit and offset requests from the front end must always be of a certain size. In other words with a fixedLimit of 10, then the limit must always be 10, and the offset must always be an increment of 10.
+
+Use this to force the front end to always request consistent pages sizes.
+
+### where / having
+
+The where and having blocks work the same way. One controls what requests the front end may make to filter the query using the where block, and the other controls the same for the having block.
+
+#### permissive
+
+Permisive permissioning is set here for the block. It also can be set inside the rules for a specific field.
+
+#### fields
+
+This block allows you to set permissions for specific fields requested from the front end to be filtered.
+
+It contains an array where the keys are field names with the table alias included (example: t.name).
+
+The keys that can go on this block are as follows:
+
+* **settings** (array|null) -- a settings block as described above.
+* **operators** (array|null) -- an array of operators. The key of the array is the operator names ('andX', 'orX', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'in', 'notIn', 'isNull', 'isNotNull', 'like', 'notLike', 'between') and the value is a boolean of whether or not the front end may use that operator in a filter.
+
+
+Example:
+
+```
+'testPermissions1'=>[
+	'extends'=>[':default'],
+	'read'=>[
+		'permissions'=>[
+			'where'=>[
+				'permissive'=>true,
+				'fields'=>[
+					't.name'=>[
+						'operators'=>[
+							'eq'=>false
+						]
+					]
+				]
+			]
+		]
+	]
+],
+```
 
 
 
