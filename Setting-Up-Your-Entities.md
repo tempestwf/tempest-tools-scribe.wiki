@@ -35,7 +35,7 @@ There are 4 modes:
 
 Using configuration Extendability the modes can inherit from each other. This is useful because very often you will want the functionality between the modes to match.
 
-## Settings
+## settings
 
 The settings key can be applied in 2 places, at the level right below the mode, and or individually on each field.
 
