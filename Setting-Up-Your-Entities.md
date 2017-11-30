@@ -9,6 +9,7 @@ The key difference when using Scribe is that your Entities will be automatically
 For more information on Contextual Configs see:
 
 [Contextual,-Extendable-Configurations-and-More](https://github.com/tempestwf/tempest-tools-scribe/wiki/Contextual,-Extendable-Configurations-and-More)
+
 [Key-Configuration-Concepts](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts)
 
 
