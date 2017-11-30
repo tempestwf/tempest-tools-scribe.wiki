@@ -98,6 +98,8 @@ config block to convert that might look like:
 ],
 ```
 
+Note that the key in the resourceIdConversion array corresponds to the resource placeholder in the url, and the value is the name of the MySQL placeholder you will use in your query.
+
 Now resource id will be automatically converted to a front end filter of: placeholder_userResourceId={user}.
 
 You can then put that placeholder in a query in your repository config to filter for rows owned by that user.
