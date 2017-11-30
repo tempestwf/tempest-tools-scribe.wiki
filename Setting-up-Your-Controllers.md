@@ -1,3 +1,10 @@
+# Control over what is returned from your Create/Update/Delete actions.
+
+Scribe has configuration controls, and an array of options that can be passed from the front end that dictate what data is returned about the entities that were affected by your request.
+
+Never bother with making a custom Transformer class again (unless you want to -- in which case you can easily inject your own transformer into the controller), it is all handled by configurations in the Entity, Controller and options passed from the front end.
+
+
 # Making your Controllers Scribe Ready
 
 A Scribe Controller must extend "TempestTools\Common\Laravel\Controller\BaseControllerAbstract", or in the Skeleton application it should extend "App\API\V1\Controllers\APIControllerAbstract".
