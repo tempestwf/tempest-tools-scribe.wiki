@@ -10,7 +10,7 @@ Tempest Tool's routes generally use the Tempest Tools Extractor Middleware:
 
 They also tend to use Moat (A Tempest Tools ACL related Middleware):
 
-[tempest-tools-moat]https://github.com/tempestwf/tempest-tools-moat
+[tempest-tools-moat](https://github.com/tempestwf/tempest-tools-moat)
 
 In order to use Scribe functionality on your routes, you will need to use the PrimeController Middleware.
 
