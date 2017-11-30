@@ -1,3 +1,5 @@
+# Making an Entity Scribe Ready
+
 To use Scribe functionality Entities must extend: "TempestTools\Scribe\Laravel\Doctrine\EntityAbstract"
 
 Scribe Entities work like normal Doctrine Entities but with additional functionality and convenience features built into them.
