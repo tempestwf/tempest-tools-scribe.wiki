@@ -52,37 +52,37 @@ Config modes in the config relating to the whether the access is being accessed 
 
 Controllers use standard Scribe config options, such as being contexted sensitive and extendable. Here is a list of controller specific config options which go in the config right below the mode block.
 
-## transaction
+## transaction (boolean, Default to false.)
 
-Default to false. Whether or not additional transactions should be started at the controller level. This is useful if you mean to call one more than 1 repo in the controller using events.
+Whether or not additional transactions should be started at the controller level. This is useful if you mean to call one more than 1 repo in the controller using events.
 
-## overrides
+## overrides (array, Optional)
 
-Optional. Overrides passed to the repo that will override the default options set on the repo.
+Overrides passed to the repo that will override the default options set on the repo.
 
-## transformerSettings
+## transformerSettings (array, Optional)
 
-Optional. Can be null to disable the block. Settings to be passed to the transformer, generally toArray settings.
+Settings to be passed to the transformer, generally toArray settings.
 
 This block helps control the default behavior of converting entities to arrays after a POST, PUT, or DELETE method is called.
 
 The following options may be placed in the transfomerSettings block.
 
-* *defaultMode* -- ("create" | "read" | "update" | "delete" | null>', // Defaults to 'read'. This is the mode that will be initiated on the entity if no mode is currently active on the entity being transformed
+* *defaultMode* -- ("create" | "read" | "update" | "delete" | null, Defaults to 'read') This is the mode that will be initiated on the entity if no mode is currently active on the entity being transformed
 * *defaultArrayHelper* -- (\TempestTools\Common\Contracts\ArrayHelperContract | null)  If no array helper is set for the entity already this one will be used.
 * *defaultPath* -- (array|null)  A contextual config path. If no path is set for the entity already this will be used
-* *defaultFallBack* -- (array|null>)  A contextual config path. If no fall back is set for the entity already this will be used
+* *defaultFallBack* -- (array|null)  A contextual config path. If no fall back is set for the entity already this will be used
 * *force* -- (boolean|null, Defaults to false) If true then the entity will be forced to use the path, mode, fall back and array helper that you are setting as defaults, regardless of if the entity has there own already.
 * *store* -- (boolean|null, Defaults to true) Whether or not the toArray result should be stored to be used again if toArray is called again.
 * *recompute* -- (boolean|null, Defaults to false) Whether or not to recompute toArray, even if one was previously stored.
 * *useStored* -- (boolean|null, Defaults to true) Whether or not to use a previously stored toArray result if one is found. If false then it will return a freshly generated result.
 * *frontEndOptions* -- (array|null)  Options passed from the front end with the request, you may set these on the controller as defaults if you like but they will be overridden by data passed from the front end.
 
-## resourceIdConversion
+## resourceIdConversion (array, Optional)
 
-Optional. This lets you set up resource ids passed in the url that are automatically converted to placeholders in the filter from the front end. This is useful for filtering a query semi-automatically based on the resource ids in the url path.
+This lets you set up resource ids passed in the url that are automatically converted to placeholders in the filter from the front end. This is useful for filtering a query semi-automatically based on the resource ids in the url path.
 
-In other words if you had a a url that looked like: 
+In other words, if you had a url that looked like: 
 
 ```/users/{user}/albums```
 
