@@ -1,0 +1,103 @@
+# Making your Controllers Scribe Ready
+
+A Scribe Controller must extend "TempestTools\Common\Laravel\Controller\BaseControllerAbstract", or in the Skeleton application it should extend "App\API\V1\Controllers\APIControllerAbstract".
+
+Additionally, it must have a method to return a Scribe config for the Repository.
+
+```
+public function getTTConfig(): array
+{
+  return [];
+}
+```
+
+You may also modify the __construct method to switch out what transformer is used by default for POST, PUT and DELETE methods.
+
+```
+public function __construct(AlbumRepository $repo, ToArrayTransformer $arrayTransformer)
+    {
+        $this->setRepo($repo);
+        $this->setTransformer($arrayTransformer);
+        parent::__construct();
+    }
+```
+
+As with all Scribe configs, the top level keys of the config will refer to contexts, and the second level of the config will refer to modes.
+
+Scribe controller configs are context sensitive. See here for more details.
+
+[Contextual,-Extendable-Configurations-and-More](https://github.com/tempestwf/tempest-tools-scribe/wiki/Contextual,-Extendable-Configurations-and-More)
+
+[Key-Configuration-Concepts](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts)
+
+Scribe Controllers can be generated from the command line using the Skeleton application with the following command:
+
+```
+php artisan make:tempest-tools-controller {controller name} {repository name} '{namespace}'
+```
+
+For example:
+
+```
+php artisan make:tempest-tools-controller TestController TestRepository 'App\API\V1'
+```
+
+# Config modes
+
+Config modes in the config relating to the whether the access is being accessed via one of the following methods "GET", "POST", "PUT" or "DELETE".
+
+# Controller Config Options
+
+Controllers use standard Scribe config options, such as being contexted sensitive and extendable. Here is a list of controller specific config options which go in the config right below the mode block.
+
+## transaction
+
+Default to false. Whether or not additional transactions should be started at the controller level. This is useful if you mean to call one more than 1 repo in the controller using events.
+
+## overrides
+
+Optional. Overrides passed to the repo that will override the default options set on the repo.
+
+## transformerSettings
+
+Optional. Can be null to disable the block. Settings to be passed to the transformer, generally toArray settings.
+
+This block helps control the default behavior of converting entities to arrays after a POST, PUT, or DELETE method is called.
+
+The following options may be placed in the transfomerSettings block.
+
+* *defaultMode* -- ("create" | "read" | "update" | "delete" | null>', // Defaults to 'read'. This is the mode that will be initiated on the entity if no mode is currently active on the entity being transformed
+* *defaultArrayHelper* -- (\TempestTools\Common\Contracts\ArrayHelperContract | null)  If no array helper is set for the entity already this one will be used.
+* *defaultPath* -- (array|null)  A contextual config path. If no path is set for the entity already this will be used
+* *defaultFallBack* -- (array|null>)  A contextual config path. If no fall back is set for the entity already this will be used
+* *force* -- (boolean|null, Defaults to false) If true then the entity will be forced to use the path, mode, fall back and array helper that you are setting as defaults, regardless of if the entity has there own already.
+* *store* -- (boolean|null, Defaults to true) Whether or not the toArray result should be stored to be used again if toArray is called again.
+* *recompute* -- (boolean|null, Defaults to false) Whether or not to recompute toArray, even if one was previously stored.
+* *useStored* -- (boolean|null, Defaults to true) Whether or not to use a previously stored toArray result if one is found. If false then it will return a freshly generated result.
+* *frontEndOptions* -- (array|null)  Options passed from the front end with the request, you may set these on the controller as defaults if you like but they will be overridden by data passed from the front end.
+
+## resourceIdConversion
+
+Optional. This lets you set up resource ids passed in the url that are automatically converted to placeholders in the filter from the front end. This is useful for filtering a query semi-automatically based on the resource ids in the url path.
+
+In other words if you had a a url that looked like: 
+
+```/users/{user}/albums```
+
+This option gives you an easy way to convert the value passed into {user} into a placeholder that will be placed in the index query.
+
+config block to convert that might look like:
+
+```
+'user/users'=>[
+	'GET'=>[
+		'resourceIdConversion'=>[
+			'user'=>'userResourceId'
+		]
+	],
+],
+```
+
+Now resource id will be automatically converted to a front end filter of: placeholder_userResourceId={user}.
+
+You can then put that placeholder in a query in your repository config to filter for rows owned by that user.
