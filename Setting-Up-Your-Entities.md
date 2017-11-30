@@ -38,7 +38,7 @@ There are 4 modes:
 
 Using configuration Extendability the modes can inherit from each other. This is useful because very often you will want the functionality between the modes to match.
 
-## settings
+## settings (array, Optional)
 
 The settings key can be applied in 2 places, at the level right below the mode, and or individually on each field.
 
@@ -62,7 +62,7 @@ Settings have some universal Scribe features that are described here:
 
 But they also have some Entity only features that are described below:
 
-## setTo
+## setTo (mixed, Optional)
 
 Used in Entity Configs, setTo blocks are used to set a value to what you specify in the config. For instance, let's say a user is making a request to create a resource that has a field which points to a userId. You could use a setTo block to force the resulting resource to point to a different userId than the one specified.
 
@@ -90,7 +90,7 @@ Here is an example of setTo used on a field:
 
 
 
-## enforce
+## enforce (mixed, Optional)
 
 Enforce blocks are used to validate user input, to make sure what they entered matches with what you want them to have entered. It is a bit like setTo except instead of overriding what the user entered it throws an exception (which is preferred, because it doesn't lead to unexpected results the way that the setTo feature can).
 
@@ -128,7 +128,7 @@ Example -- name set on the Entity must be foo:
 ],
 ```
 
-## validate
+## validate (array, Optional)
 
 Validation rules for the entity can be placed here. These rules be run before the Entity is persisted to the database.
 
@@ -159,7 +159,7 @@ A simple example might look like this:
 ],
 ```
 
-## toArray
+## toArray (array, Optional)
 
 This block goes at the level just below the mode key. In this block you specify how the Entity will be converted to an array representation by Scribe default transformer (used when returning information about Entities that were modified by a request).
 
@@ -186,11 +186,11 @@ A basic toArray block used to use getters for each field on an Entity might look
 ]
 ```
 
-## fields
+## fields (array, Optional)
 
 The fields block stores information related to specific fields. Standard Scribe config functionality applies here, but there are also 2 unique blocks that can be put in the fields block to control the permissions of the field.
 
-### assign
+### assign (array, Optional)
 
 This block contains a list of keys, which relates to the types of assignments that can be made to this field. Assignment types correspond to methods that can be called on the entity (such as set<field name>, add<field name>, etc).
 
@@ -217,7 +217,7 @@ Example -- a simple assign block might look like this:
 ],
 ```
 
-### chain
+### chain (array, Optional)
 
 This block is assigned to associations in order to dictate what kind of chain type as allowed. A chain type refers to whether or not the request from the front end can create, read, update or delete entities accessed through this association as part of the same request.
 
@@ -236,7 +236,7 @@ Example -- a simple chain block might look like this:
 ]
 ```
 
-### options
+### options (array, Optional)
 
 The options block is reserved for custom functionality -- it's up to the developer to find uses for this block as they see fit.
 
