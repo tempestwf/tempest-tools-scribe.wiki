@@ -67,13 +67,43 @@ Include in this block pass a linear array of filters. The values you may put in 
 * *arguments* -- (mixed) Arguments to pass to the expression. If operator is 'andX' or 'orX' this is omitted. Conditions are used in instead. Generally just 1 argument is needed, for between operators use 2 arguments, and for in and notIn operators use a nested array of values -- 'arguments'=>[['<string>', '<string>']].
 * *conditions* -- (array) Contains an array of additional criteria. This nested array has the exact same structure as the block above it in this example. If operator is not 'andX' or 'orX' this is omitted. This allows condition nesting.
 
+Example:
+
+```
+
+"where": [{
+	"field": "t.name",
+	"type": "and",
+	"operator": "eq",
+	"arguments": ["BEETHOVEN"]
+}],
+
+```
 ### orderBy (array, Optional)
 
-In this array pass keys that are the field name (including the table alias -- such as t.id) and the value is the direction of the order by.
+In this array pass keys that are the field name (including the table alias -- such as t.id) and the value is the direction of the order by (either: ASC or DESC).
+
+Example:
+
+```
+"orderBy": {
+	"t.name": "ASC",
+	"t.id": "DESC"
+},
+```
 
 ### groupBy (array, Optional)
 
 Each value in the array is a field name including the table alias -- such as t.id) to group by. Should only be used in queries that inherently have an aggregate in the select.
+
+Example:
+
+```
+"groupBy": [
+	"t.name",
+	"t.id"
+],
+```
 
 ### placeholders (array, Optional)
 
@@ -83,6 +113,15 @@ The value is another array that contains the following:
 
 * *value* -- (mixed) //Value to put in the placeholder.
 * *type* -- (PDO::PARAM_* | \Doctrine\DBAL\Types\Type::* constant | null, Optional) type of the placeholders. 
+
+Example:
+```
+"placeholders": {
+	"test": {
+		"value": 42,
+	}
+}
+```
 
 ## Options using body or singleParam
 
@@ -94,6 +133,17 @@ The basic option settings you can pass from the frontend are as follows:
 * *useGetParams* -- (boolean|null, Defaults to true) Whether or not to expect the params to be in discrete get params format as illustrated below.  You would not pass this option directly from the frontend -- it will instead be detected from if you called the url like so: <url>?queryLocation=params, or if you omitted the queryLocation all together. 
 
 There is also one additional option you can pass
+
+Example:
+
+```
+"options": {
+	"returnCount": true,
+	"limit": 1,
+	"offset": 1
+}
+
+```
 
 ### resourceIds (array, Optional)
 
