@@ -18,11 +18,11 @@ Out of the box, Scribe allows you to filter any endpoint by a filter passed from
 
 With Scribes wide range of security, and configurability features you can use these filters with no risk that operations will take place that the user should not be able to complete (provided you configured the endpoint sufficiently for your own requirements).
 
-This functionality allows any index to service any range of requests that the front end developer can imagine.
+This functionality allows an index to service any range of requests that the front end developer can imagine.
 
 All data passed from the front end is processed as MySQL placeholders and uses additional vetting methods to prevent any sort of attack from taking place.
 
-Other solutions that offer similar, but less feature rich functionality make you pass in the filter parameters in the body of the get request. This is not standards compliant and will break many popular edge systems your infrastructure may have in place. Scribe allows you to pass the filter as the body of the get request, a json encoded query passed as a get parameter, or as a sequence of get parameters (most standards compliant option).
+Other solutions that offer similar, but less feature rich functionality make you pass in the filter parameters in the body of the get request. This is not standards compliant and will break many popular edge systems your infrastructure may have in place. Scribe allows you to pass the filter as the body of the get request, a json encoded query passed as a get parameter, or as a sequence of "get" parameters (most standards compliant option).
 
 
 # Making a Repository Scribe ready.
@@ -53,7 +53,7 @@ Repository modes in the config relating to the whether the Repository is being a
 
 The only mode that truly needs to be managed in the Repository config is "read". The other modes are mostly managed by the config for Entities.
 
-## query block
+## query block (array, Optional)
 
 This block only goes in the "read" mode.
 
@@ -73,7 +73,7 @@ An understanding of DQL is necessary for this section:
 
 [dql-doctrine-query-language](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/reference/dql-doctrine-query-language.html)
 
-### select
+### select (array, Optional)
 
 A select block lets you define select parts of the query.
 
@@ -88,7 +88,7 @@ Here is a simple example of the skeleton:
 ],
 ```
 
-### from
+### from (array, Optional)
 
 These sections set the "from" part of the query. You can include multiple "froms" if you like by setting an "append" value of "true". Each "from" is a different key value pair stored inside the "from" block.
 
@@ -113,7 +113,7 @@ Here is a simple example
 ],
 ```
 
-### where / having
+### where / having (array, Optional)
 
 The where and having blocks use the same config syntax. They go in the where and having parts of the query respectively.
 
@@ -170,7 +170,7 @@ Note that available expressions from the Doctrine expression build are:
 ['andX', 'orX', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'in', 'notIn', 'isNull', 'isNotNull', 'like', 'notLike', 'between' ]
 ```
 
-### leftJoin / innerJoin
+### leftJoin / innerJoin (array, Optional)
 
 Blocks inside the leftJoin and innerJoin block form DQL blocks to control (you guessed it) leftJoins and innerJoins.
 
@@ -196,7 +196,7 @@ Example block
 ],
 ```
 
-### orderBy
+### orderBy (array, Optional)
 
 The blocks in this block are used to build DQL orderBy statements for your query.
 
@@ -215,7 +215,7 @@ Example orderBy block
 	]
 ],
 ```
-### groupBy
+### groupBy (array, Optional)
 
 GroupBys only have a scalar value for each entry in the block. This value is a field too groupBy.
 
@@ -228,7 +228,7 @@ Here is an example of a groupBy block:
 ```
 Remeber that groupBy blocks generally should not be used unless you have aggregate columns in your select.
 
-## settings block
+## settings block (array, Optional)
 
 This block only goes in the "read" mode.
 
@@ -242,7 +242,7 @@ If "sql" is used then Doctrine DBAL query is used instead of an ORM query. Desig
 
 "sql" type is permitted, but not recommended.
 
-### cache
+### cache (array, Optional)
 
 This block controls the cache settings for the query. Here are the keys you can place in it:
 
@@ -267,7 +267,7 @@ $arrayCache = new ArrayCache();
 ],
 ```
 
-### placeholders
+### placeholders (array, Optional)
 
 Placeholders (also called query parameters) can be placed in the DQL of your query, this block can be used to set their values.
 
@@ -296,13 +296,13 @@ This lets you control doctrines fetch join functionality used in Doctrine 2 pagi
 
 [pagination](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/tutorials/pagination.html)
 
-## permissions block
+## permissions block (array, Optional)
 
 This block only goes in the "read" mode.
 
 The permissions block can be used to set permissions for what kinds of requests can come from the front end.
 
-### settings
+### settings (array, Optional)
 
 The settings key can be applied in 6 places.
 
@@ -396,19 +396,19 @@ Here is an example of the settings block for permissions used in all other place
 ],
 ```
 
-### allowed
+### allowed (boolean, Defaults to true)
 
 This goes just inside the permissions block.
 
 allowed defaults to true. This block lets you turn on and off the access to the mode. In other words, if you put a **'allowed'=>false** in your permissions block for "read", then read requests are not allowed in this config context.
 
-### maxLimit
+### maxLimit (int, Defaults to 100)
 
 This goes just inside the permissions block.
 
 maxLimit defaults to 100. This is the maximum number of rows that a read query can return at a time. If more is requested with a higher limit and offset from the front end, an error will be thrown.
 
-### fixedLimit
+### fixedLimit (int, Optional)
 
 This goes just inside the permissions block.
 
@@ -416,15 +416,15 @@ fixedLimit defaults to null. If a fixedLimit is set then limit and offset reques
 
 Use this to force the front end to always request consistent pages sizes.
 
-### where / having
+### where / having (array, Optional)
 
 The where and having blocks work the same way. One controls what requests the front end may make to filter the query using the where block, and the other controls the same for the having block.
 
-#### permissive
+#### permissive (boolean, Defaults to true)
 
 Permisive permissioning is set here for the block. It also can be set inside the rules for a specific field.
 
-#### fields
+#### fields (array, Optional)
 
 This block allows you to set permissions for specific fields requested from the front end to be filtered.
 
@@ -458,7 +458,7 @@ Example:
 ],
 ```
 
-### orderBy
+### orderBy (array, Optional)
 
 orderBy works identically to the where / having block except instead of an "operators" block, it has an "directions" block. In the directions block the keys are either: "ASC" | "DESC" and a boolean value as to whether or not it's allowed.
 
@@ -476,7 +476,7 @@ Example:
 ],
 ```
 
-### groupBy
+### groupBy (array, Optional)
 
 groupBy is a simpler block than the others. It's fields list only has a settings block and an "allowed" setting, which determines if the field that the block relates to is allowed to be grouped by on.
 
@@ -492,7 +492,7 @@ Example:
 ],
 ```
 
-### placeholders
+### placeholders (array, Optional)
 
 placeholders sets permissions for what query placeholders the front end can set values too. It works just like the groupBy permissions block, with the key being the name of the placeholder.
 
@@ -511,7 +511,7 @@ Example
 
 The blocks for these modes only have one option:
 
-### prePopulateEntities
+### prePopulateEntities (boolean, Defaults to true)
 
 This boolean value will turn on and off the internal optimization feature of prePopulateEntities. This is on by default. It will analyze requests from the front end to find the ids of entities, and then it will load those entities from the database using the smallest number of queries possible.
 
@@ -523,7 +523,7 @@ Here an example of all the options that can go into a repository config:
 // This is returned in the getTTConfig method of a repository.
 $repoConfig = [
     '<string>'=>[ // Context keys may be layered as deep as you like. They are part of the contextual config nature of Scribe. See documentation for more details.
-        'extends'=>['<array|null>'], // Optional. An array of string paths to extend from else where in the array. The values from array at the paths specified will be used as defaults for for the config.
+        'extends'=>['<string>'], // Optional. An array of string paths to extend from else where in the array. The values from array at the paths specified will be used as defaults for for the config.
         'read'=>[ // Optional.
             'query'=>[ // Optional.
                 'select'=>[ // Optional. A list of arbitrary key names with select strings to use in the query. Tested in: testBasicRead
