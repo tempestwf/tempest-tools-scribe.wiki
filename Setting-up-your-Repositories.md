@@ -2,7 +2,7 @@ Scribe Repositories work like normal Repositories except they have convenience f
 
 Here are some of the features of Scribe Repositories:
 
-#Extendable Queries
+# Extendable Queries
 
 Very often in projects, I will find that I or developers I am working with are having to write very similar queries again and again stored in methods in entity repositories. Then when something changes related to the entities retrieved by the queries all those existing lines of code need to change to accommodate what’s new.
 
