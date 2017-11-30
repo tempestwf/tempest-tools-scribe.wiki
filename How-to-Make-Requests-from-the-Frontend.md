@@ -255,7 +255,11 @@ Get param query syntax:
 
 ## where / having
 
-Where or having: <and|or>_<where|having>_<string>_<string>_<?int>=<mixed>
+Where or having: 
+
+```
+<and|or>_<where|having>_<string>_<string>_<?int>=<mixed>
+```
 
 The optional number at the end is so you can have conditions that are are identical in key name, but have different values.
 
@@ -263,20 +267,29 @@ The first string is the operator name, and the second string is the "field name"
 
 If the where operator is "in" or "between" then use an array for the addition arguments: IE:
 
+```
 <and|or>_<where|having>_<string>_<string>_<?int>[]=value1
 <and|or>_<where|having>_<string>_<string>_<?int>[]=value2
+```
 
-
-Example: and_where_eq_t-name=bob
-Example: and_where_eq_t-name_2=rob
-
-Example: and_where_in_t-name[]=bob
-Example: and_where_in_t-name[]=rob
+Example: 
+```
+and_where_eq_t-name=bob
+and_where_eq_t-name_2=rob
+```
+Example: 
+```
+and_where_in_t-name[]=bob
+and_where_in_t-name[]=rob
+```
 
 The above example would search for the name either "bob" or "rob".
 
-Example: and_where_between_t-id[]=1
-Example: and_where_between_t-id[]=2
+Example: 
+```
+and_where_between_t-id[]=1
+and_where_between_t-id[]=2
+```
 
 The above example would search for a range between 1 and 2.
 
@@ -284,30 +297,63 @@ Note: In field names always replace the dot (such as t.name) with a dash.
 
 When using an andX or orX operator. Json encode the value using standard syntax described above
 
-Example: and_where_andX=[[{"field":"t.name","operator":"eq","arguments":["BEETHOVEN"]},{"field":"t.name","operator":"neq","arguments":["BACH"]}]]
+Example: 
+```
+and_where_andX=[[{"field":"t.name","operator":"eq","arguments":["BEETHOVEN"]},{"field":"t.name","operator":"neq","arguments":["BACH"]}]]
+```
 
 ## orderBy
 
-orderBy: orderBy_<string>=<ASC|DESC>. The first string is the field name with the table alias (such as t-id), the value is the direction to order by.
+orderBy: 
+```
+orderBy_<string>=<ASC|DESC>
+```
+The first string is the field name with the table alias (such as t-id), the value is the direction to order by.
 
-Example: orderBy_t-name=ASC,
+Example: 
+```
+orderBy_t-name=ASC
+```
 
 ## groupBy
 
-groupBy: groupBy[]=<string>. The strings are the field names with the table alias (such as t-id).
+groupBy: 
+```
+groupBy[]=<string>
+``` 
 
-Example: groupBy[]=t-name
+The strings are the field names with the table alias (such as t-id).
+
+Example: 
+```
+groupBy[]=t-name
+```
 
 ## placeholder
 
-placeholder: placeholder_<string>_<?string>=<mixed>. The first string is the placeholder name. The second string is an optional placeholder type.
+placeholder: 
+```
+placeholder_<string>_<?string>=<mixed>
+```
+The first string is the placeholder name. The second string is an optional placeholder type.
 
-Example: placeholder_myPlaceholder1=1
-Example: placeholder_myPlaceholder2_integer=2
+Example: 
+```
+placeholder_myPlaceholder1=1
+placeholder_myPlaceholder2_integer=2
+```
 
 ## option
-option: option_<string>=<mixed>. The string is an option name, the value is whatever you would like to set that option too.
+option: 
+```
+option_<string>=<mixed>
+```
 
-Example: option_returnCount=1
-Example: option_limit=1
-Example: option_offset=1
+The string is an option name, the value is whatever you would like to set that option too.
+
+Example: 
+```
+option_returnCount=1
+option_limit=1
+option_offset=1
+```
