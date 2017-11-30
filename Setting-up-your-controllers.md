@@ -42,6 +42,8 @@ For example:
 php artisan make:tempest-tools-controller TestController TestRepository 'App\API\V1'
 ```
 
+The command line tool dumps the new controllers above the correct directory in the Skeleton app and you will need to move them to the correct place.
+
 # Config modes
 
 Config modes in the config relating to the whether the access is being accessed via one of the following methods "GET", "POST", "PUT" or "DELETE".
