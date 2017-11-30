@@ -40,6 +40,13 @@ public function getTTConfig(): array
 
 As with all Scribe configs, the top level keys of the config will refer to contexts, and the second level of the config will refer to modes.
 
+Scribe Repositories configs are context sensitive. See here for more details.
+
+[Contextual,-Extendable-Configurations-and-More](https://github.com/tempestwf/tempest-tools-scribe/wiki/Contextual,-Extendable-Configurations-and-More)
+
+[Key-Configuration-Concepts](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts)
+
+
 # Config modes
 
 Repository modes in the config relating to the whether the Repository is being accessed to "create", "read", "update" or "delete".
