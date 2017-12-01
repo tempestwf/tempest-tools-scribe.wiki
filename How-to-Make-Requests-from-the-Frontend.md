@@ -357,3 +357,46 @@ option_returnCount=1
 option_limit=1
 option_offset=1
 ```
+# Non GET Requests
+
+Feature Batching and Chaining and a standardized way of dealing with whole object graphs of resources from the frontend.
+
+Here are some important notes:
+
+* *POST* -- with POST requests you may either pass a linear array containing sub arrays full of params (for a batch of resources, one in each sub-array), or you may pass just key-value pairs of params to create just one resource.
+* *PUT* -- with a PUT request you may pass a resource id to the URL (such as /users/{user}) to update a single resource, or you may pass an array of params and use a URL where the resource id is batch (such as /users/batch) to update multiple resources with one request.
+* *DELETE* -- DELETE requests work the same way as PUT requests (described above).
+
+Non GET Requests can use either simplifiedParams or not. simplifiedParams are not quite as efficiently processed on the backend, but they are simpler to work with. simplifiedParams analyze the data you pass from the front end to convert to standard params on the back end.
+
+All Non Get Requests have up to 2 blocks in the request.
+
+## params (array)
+
+This holds the params that will be converted to values stored on resources on the back end.
+
+More details are below.
+
+## options (array, Optional)
+
+This contains options for the request.
+
+Here are the options that may be passed (note you also can pass your own custom options for custom code to detect):
+
+### simplifiedParams (boolean, Default to false)
+
+May also be set as a different default on the controller. This value is whether or not to process the params as standard verbose params or simplified params. Both param examples are below.
+
+### testMode (boolean, Defaults to false)
+
+If set to true then data will be rolled back instead of committed. This lets you write test cases that use the API but not store anything in the db.
+
+### toArray (array, Optional)
+
+* *completeness* -- ("full" | "limited" | "minimal" | "none" | null, Defaults to "full") if "full" then all data will be shown so long as it wouldn't trigger an infinite loop (relations between entities are omitted as soon as they loop back on them selves), if "limited" then all data will be shown but relations leading to already processed entities will not be shown, if "minimal" the same entity will never be shown twice in the return and an empty array will be in its place, if "none" nothing is returned.
+* *maxDepth* -- (int|null, Optional) How deep should the to array go. You can use this option to prevent unnecessary levels of depth in your return. Tested in: testToArrayBasicFunctionality
+* *excludeKeys'* -- (string, Optional) Each string is the name of a field or association that should be returned in the resulting array from the back end. Use this to prevent certain keys from being converted to array to trim the return. 
+* *allowOnlyRequestedParams* -- (boolean|null, Defaults to true) If true only the params that you requested to be changed on the affected entities will be shown on the return. This filters out any fields or associations that you did not request to be changed directly with this request. 
+* *forceIncludeKeys* -- (string, Defaults to: ['id']) These are keys to include in the result even if you didn't request to change them. 
+
+
