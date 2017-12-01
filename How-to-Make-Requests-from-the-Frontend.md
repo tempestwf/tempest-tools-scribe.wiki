@@ -375,6 +375,8 @@ All Non Get Requests have up to 2 blocks in the request.
 
 This holds the params that will be converted to values stored on resources on the back end.
 
+Params will contain key-value pairs in them. The keys are the names of fields or associations. If the key is a field then the value is the value to set that field to. If the key is an association, then the value is either a scalar value that corresponds to an id of an associated resources in the database (used in instances where you are assigning a resource to an association without altering it) or the value is an array containing information about the resource/s being manipulated or created an then assigned to the association. The way these association related arrays are formatted depends on whether you are using verbose or simplified params for the request.
+
 More details are below.
 
 ## options (array, Optional)
@@ -399,4 +401,183 @@ If set to true then data will be rolled back instead of committed. This lets you
 * *allowOnlyRequestedParams* -- (boolean|null, Defaults to true) If true only the params that you requested to be changed on the affected entities will be shown on the return. This filters out any fields or associations that you did not request to be changed directly with this request. 
 * *forceIncludeKeys* -- (string, Defaults to: ['id']) These are keys to include in the result even if you didn't request to change them. 
 
+# Example of Non GET Requests options
 
+```
+$exampleFrontEndNonGetRequest = [
+    'params'=>['<array>'], // See below for examples for different types of param sets that can be passed
+    'options'=>[ // Optional. This block relates to the options for the request.
+        'simplifiedParams'=>'<boolean|null>', // Defaults to false. May also be set as a different default on the controller. This value is whether or not to process the params as standard verbose params or simplified params. Both param examples are below.
+        'testMode'=>'<boolean|null>', // Defaults to false. If set to true then data will be rolled back instead of committed. This lets you write test cases that use the api but not store anything to the db.
+        'toArray'=>[ // Optional. This blocks relates to the data that should be returned -- specifying how the entities will be transformed to an array.
+            'completeness'=>'<"full" | "limited" | "minimal" | "none" | null>', // Defaults to 'full'. if 'full' then all data will be shown so long as it wouldn't trigger an infinite loop (relations between entities are omitted as soon as they loop back on them selves), if 'limited' then all data will be shown but relations leading to already processed entities will not be shown, if 'minimal' the same entity will never be shown twice in the return and an empty array will be in it's place, if 'none' nothing is returned. Tested in: testToArrayBasicFunctionality
+            'maxDepth'=>'<int|null>', // Optional. How deep should the to array go. You can use this option to prevent unnecessary levels of depth in your return. Tested in: testToArrayBasicFunctionality
+            'excludeKeys'=> ['<string>'], // Optional. Each string is the name of a field or association that should be returned in the resulting array from the back end. Use this to prevent certain keys from being converted to array to trim the return. Tested in: testToArrayBasicFunctionality
+            'allowOnlyRequestedParams'=>'<boolean|null>',// Defaults to true. If true only the params that you requested to be changed on the effected entities will be shown in the return. This filters out any fields or associations that you did not request to be changed directly with this request. Tested in: testToArrayBasicFunctionality
+            'forceIncludeKeys'=>['<string>'] // Defaults to: ['id']. These are keys to include in the result even if you didn't request to change them. Tested in: testToArrayBasicFunctionality
+        ]
+    ]
+];
+```
+
+# Using verbose params
+
+Standard params are the default option, though this can be changed on the controller. I personally prefer simplified params because I find them easier to work with, but simplified params are slightly slower to process.
+
+Verbose params contain exact instructions about what Scribe should do to satisfy the request. The instructions are also formatted in a way that is very fast to process on the backend.
+
+## Verbose POST requests
+
+The top level of a verbose post request is either an associative array containing params to create a single resource, or it is a linear array where each entry is an associative array containing the params to create a single resource (a batch request).
+
+## Verbose PUT and DELETE Requests
+
+With these requests, you may pass a resource id to the URL (such as /users/{user}) to update a single resource, or you may pass an array of params and use a URL where the resource id is batch (such as /users/batch) to update multiple resources with one request.
+
+In a batch request, the top level array is an associative array where each key is the id of resource to retrieve and manipulate. In a non-batch request, the top level array is an associate array where the keys and values relate to a single resource.
+
+## Verbose Associations
+
+Verbose Associations contain an array where the keys are a type of action to take on the Entity referenced by the association, before assigning it to the association.
+
+The options are:
+
+* *create* -- This means that we are going to create a new resource and assign it to the association. When this happens the value of the association should be a linear array, containing sub arrays in it, with each array containing params to be used in creating a new entity.
+* *read* -- This means we are going to read an Entity/s an assign them to the association. The array placed here should have keys that represent the ids of the Entities to be assigned, and values that are an array that only includes an assignType.
+* *update* -- These work the same as *read* except the value array can also include key-value pairs that relate to fields and associations on the associated Entity that will result in that Entity's properties being changed and persisted by the request.
+* *delete* -- Works the same as *read* accept any Entity being retrieved in this manner will also be deleted.
+
+## assignType ("set"|"add"|"remove"|"setSingle"|"addSingle"|"removeSingle"|"null"|"setNull"|null, Defaults to "set")
+
+This is the assignment type that the entity will be assigned to the association using. It corresponds to the method of the entity that will be called (IE: set<string> where the string is the field name to set, such as setName). 
+
+Anytime "Single" is at the end of the assignType, then we strip the 's' off the end of the association name before calling the method. For instance, if you have an association of users, but you have a method of addUser you need to use an assignType of addSingle.
+
+Use this as a hint about what method should be used under the hood to assign one entity to the association on another.
+
+## Puting it all Together for Verbose Non GET Requests.
+
+The following examples should illustrate how to use verbose non GET requests better than simply describing it with words.
+
+Note: All following examples use the following Entities:
+Album
+    with a ManyToOne association to Artist
+    with a ManyToMany association to User
+Artist
+    with a oneToMany association to Album
+User
+    with a ManyToMany association to Album
+
+Example: Create an album in a batch request using POST, chain a new artist on to it, and assign an existing user to the album:
+```
+{
+	"params": [{
+		"name": "BEETHOVEN: THE COMPLETE PIANO SONATAS",
+		"releaseDate": "2017-10-31 01:43:01",
+		"artist": {
+			"create": [{
+				"name": "BEETHOVEN",
+				"assignType": "set"
+			}]
+		},
+		"users": {
+			"read": {
+				"1": {
+					"assignType": "addSingle"
+				}
+			}
+		}
+	}]
+}
+```
+
+Example: The same as above, not as a batch request
+```
+{
+	"params": {
+		"name": "BEETHOVEN: THE COMPLETE PIANO SONATAS",
+		"releaseDate": "2017-10-31 01:43:01",
+		"artist": {
+			"create": [{
+				"name": "BEETHOVEN",
+				"assignType": "set"
+			}]
+		},
+		"users": {
+			"read": {
+				"1": {
+					"assignType": "addSingle"
+				}
+			}
+		}
+	}
+}
+```
+
+Example: update artist with an id of 1, then update an album with an id of 1 to have a new name as well, using a PUT request.
+```
+{
+	"params": {
+		"1": {
+			"name": "The artist formerly known as BEETHOVEN",
+			"albums": {
+				"update": {
+					"1": {
+						"name": "Kick Ass Piano Solos!"
+					}
+				}
+			}
+		}
+	}
+}
+```
+
+Example: Same as above non-batch
+```
+{
+	"params": {
+		"name": "The artist formerly known as BEETHOVEN",
+		"albums": {
+			"update": {
+				"1": {
+					"name": "Kick Ass Piano Solos!"
+				}
+			}
+		}
+	}
+}
+```
+
+Example: Remove an album from an artist as part of an update request
+
+```
+ {
+ 	"params": {
+ 		"1": {
+ 			"albums": {
+ 				"update": {
+ 					"1": {
+ 						"assignType": "removeSingle"
+ 					}
+ 				}
+ 			}
+ 		}
+ 	}
+ }
+```
+Example: With a DELETE request remove a artist and an album related to it
+```
+ {
+ 	"params": {
+ 		"1": {
+ 			"albums": {
+ 				"delete": {
+ 					"1": {
+ 						"assignType": "removeSingle"
+ 					}
+ 				}
+ 			}
+ 		}
+ 	}
+ }
+```
