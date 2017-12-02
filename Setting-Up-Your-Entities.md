@@ -24,6 +24,28 @@ public function getTTConfig(): array
 }
 ```
 
+Ideally, it should have a default context and placeholders for each mode.
+
+```
+public function getTTConfig(): array
+{
+	return [
+		'default'=>[
+			'create'=>[
+			],
+			'update'=>[
+				'extends'=>[':default:create'],
+			],
+			'delete'=>[
+				'extends'=>[':default:create'],
+			],
+			'read'=>[
+				'extends'=>[':default:create']
+			],
+		],
+	];
+}
+```
 This section will describe what to put in your config in order to control the behavior of the Entity.
 
 ## Modes
