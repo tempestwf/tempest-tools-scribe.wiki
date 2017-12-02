@@ -1,4 +1,4 @@
-# 0 Understand the Basics
+# 0: Understand the Basics
 
 For an understanding of the high-level concepts involved see here:
 
@@ -8,13 +8,13 @@ For an understanding of the high-level concepts involved see here:
 
 Also note that basic knowledge of Laravel is expected for this guide.
 
-# 1 the Skeleton
+# 1: the Skeleton
 
 The best place to start making a Scribe project is the Tempest Tools Skeleton project. It includes installation instructions in it's readme, it also has a vanilla branch if you want to make a project with out of the tests, or test related code in it.
 
 [tempest-tools-skeleton](https://github.com/tempestwf/tempest-tools-skeleton)
 
-# 2 the Entities
+# 2: the Entities
 
 Make your entities as normal with a few small changes:
 
@@ -53,7 +53,7 @@ If you want to make building your entities as painless as possible I recommend t
 
 [www.skipper18.com](https://www.skipper18.com/en/frameworks/doctrine2)
 
-# 3 the Repositories
+# 3: the Repositories
 
 A Scribe Repository must extend "TempestTools\Scribe\Doctrine\RepositoryAbstract", or in the Skeleton application it can extend "App\Repositories\Repository".
 
@@ -77,7 +77,7 @@ For more information on setting up your repositories see here:
 
 [Setting-up-Your-Repositories](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Repositories)
 
-# 4 the Controllers
+# 4: the Controllers
 
 Scribe Controllers can be generated from the command line using the Skeleton application with the following command:
 
@@ -111,7 +111,7 @@ public function getTTConfig(): array
 
 This is a controller config that is up for anything.
 
-# 5 the Routes
+# 5: the Routes
 
 Lastly, you will need routes.
 
@@ -171,3 +171,11 @@ $api->version(
 For detailed instructions on setting up your routes see here:
 
 [Setting-up-Your-Routes](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Routes)
+
+# Rapid Prototype Done
+
+By default all Scribe functionality is wide open to allow the front end to make any request they want, so once you have finished this quick start guide you have a prototype your frontend team can start using for their development.
+
+One thing you may need to do however is some index queries to your repository configs to make sure the frontend is receiving the data you expect them too.
+
+Now you can refine the rules and behaviors as you need.
