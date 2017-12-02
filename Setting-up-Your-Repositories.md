@@ -22,6 +22,20 @@ public function getTTConfig(): array
 }
 ```
 
+Ideally, it should have a placeholder for "default" context and "read" mode.
+
+```
+public function getTTConfig(): array
+{
+	return [
+		'default'=>[
+			'read'=>[
+			]
+		],
+	];
+}
+```
+
 As with all Scribe configs, the top level keys of the config will refer to contexts, and the second level of the config will refer to modes.
 
 Scribe Repositories configs are context sensitive. See here for more details.
