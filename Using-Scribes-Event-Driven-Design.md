@@ -61,7 +61,7 @@ Listeners to controller events (including those that can be placed as methods on
 * *controllerOptions* -- (Array) the current options set on the controller.
 * *overrides* -- (Array) option overrides that will be passed to the repository.
 * *controller* -- (ControllerContract) the controller being called.
-* *result* -- (Array) this is the result from the controller action, it will only be seen in event args that run "onPost".
+* *result* -- (Array) this is the result from the controller action, it will only be seen in event args that run on "Post".
 
 ### Non-Get Requests will have the following event args:
 
