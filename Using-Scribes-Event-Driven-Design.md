@@ -115,3 +115,28 @@ They will include the following:
 * *options* -- (Array) these are the options that are set in the repository.
 * *entitiesShareConfigs* -- (Boolean) whether or not entities should share configs (this is an internal optimization method, and generally need not be tampered with).
  * *frontEndOptions* -- (Array) the options passed from the front end to the method call.
+
+## Entity Events
+
+Entities fire the following events
+
+* *preSetField* -- fires before a field value is set.
+* *preProcessAssociationParams* -- fires before a association value is set.
+* *prePersist* -- fires before an entity is persisted.
+* *postPersist* -- fires after an entity is persisted.
+
+## Eventy Event Arguments
+
+Entity Events get the following arguments.
+
+* *params* -- (Array) these will vary depending on the event being called
+** *preSetField*
+*** *fieldName* -- (String) name of the filed being set.
+*** *value* -- (mixed) value of the feild being set.
+** *preProcessAssociationParams*
+*** *associationName* -- (String) name of the association being set.
+*** *values* -- (mixed) values of the association being set.
+** *prePersist/postPersist* -- Empty
+* *configArrayHelper* -- (EntityArrayHelperContract) this is the array helper that stores the configuration for the entity.
+* *arrayHelper* -- (ArrayHelperContract) this is the shared array helper used at all levels of the Scribe stack.
+* *self* -- (EntityContract) this is the entity it's self.
