@@ -61,15 +61,13 @@ Listeners to controller events (including those that can be placed as methods on
 * *controllerOptions* -- (Array) the current options set on the controller.
 * *overrides* -- (Array) option overrides that will be passed to the repository.
 * *controller* -- (ControllerContract) the controller being called.
+* *result* -- (Array) this is the result from the controller action, it will only be seen in event args that run "onPost".
 
 ### Non Get Requests will have the following event args:
 
-* *self* -- (ControllerArrayHelperContract) this is the helper object that stores and manipulates all the information about the controller config.
+These are identical to the Get Request args, however instead of "query" they will contain:
+
 * *params* -- (Array) the params that will be passed to the repository to create/update/delete resources.
-* *frontEndOptions* -- (Array) the options passed from the front end.
-* *controllerOptions* -- (Array) the current options set on the controller.
-* *overrides* -- (Array) option overrides that will be passed to the repository.
-* *controller* -- (ControllerContract) the controller being called.
 
 ## Repository Events
 
@@ -101,3 +99,16 @@ Note: The following events are also dispatched, and work in an equivelent fasion
 * *processResultsDelete*
 * *postDelete*
 * *postDeleteBatch*
+
+## Repository Event Args
+
+All Repository Events will receive (GenericEventArgsContract) as an argument. Call "getArgs" on that object to get the ArrayObject of Event Args.
+
+They will include the following:
+* *params* -- (Array) these are the params that were passed to the method
+* *arrayHelper* -- (ArrayHelperContract) this is the shared array helper used at all levels of the Scribe stack.
+* *configArrayHelper* -- (QueryBuilderHelperContract) this is the array helper that stores the configuration for the repository.
+* *results* -- (mixed) these are the results that will be returned by the method call. This will only be filled on events which occur on "post".
+* *self* -- (RepositoryContract) this is the repository it's self.
+
+ 
