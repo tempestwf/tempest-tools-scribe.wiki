@@ -12,7 +12,7 @@ This allows you to easily just add a method with the appropriate name (such as o
 
 # Assigning Listeners the Hard Way
 
-You also can make and assign your own listener objects to the Entities, Repositories and Controllers.
+You also can make and assign your own listener objects to the Entities, Repositories, and Controllers.
 
 ## Entities / Repositories
 
@@ -63,9 +63,9 @@ Listeners to controller events (including those that can be placed as methods on
 * *controller* -- (ControllerContract) the controller being called.
 * *result* -- (Array) this is the result from the controller action, it will only be seen in event args that run "onPost".
 
-### Non Get Requests will have the following event args:
+### Non-Get Requests will have the following event args:
 
-These are identical to the Get Request args, however instead of "query" they will contain:
+These are identical to the Get Request args, however, instead of "query" they will contain:
 
 * *params* -- (Array) the params that will be passed to the repository to create/update/delete resources.
 
@@ -75,14 +75,14 @@ Repositories fire the following events:
 
 * *preStart* -- runs at the start of any create/read/update/delete call to the repository.
 * *preStop* -- runs at the end of any create/read/update/delete call to the repository.
-* *preCreateBatch* -- runs beforce a batch takes place
-* *preCreate* -- runs beforce a single entity is manipulated.
-* *validateCreate* -- runs beforce a single entity is manipulated, intended for validation of the params passed.
-* *verifyCreate* -- runs beforce a single entity is manipulated, intended for verification of the params passed.
-* *processResultsCreate* -- runs after an interaction with the data base to give the developer the option to manipulate the results before returning them.
-* *postCreate* -- runs as a top level method call completes.
+* *preCreateBatch* -- runs before a batch takes place
+* *preCreate* -- runs before a single entity is manipulated.
+* *validateCreate* -- runs before a single entity is manipulated, intended for validation of the params passed.
+* *verifyCreate* -- runs before a single entity is manipulated, intended for verification of the params passed.
+* *processResultsCreate* -- runs after an interaction with the database to give the developer the option to manipulate the results before returning them.
+* *postCreate* -- runs as a top-level method call completes.
 
-Note: The following events are also dispatched, and work in an equivelent fasion to the create events above.
+Note: The following events are also dispatched, and work in an equivalent fashion to the "create" events above.
 
 * *postCreateBatch*
 * *preUpdateBatch*
@@ -108,7 +108,10 @@ They will include the following:
 * *params* -- (Array) these are the params that were passed to the method
 * *arrayHelper* -- (ArrayHelperContract) this is the shared array helper used at all levels of the Scribe stack.
 * *configArrayHelper* -- (QueryBuilderHelperContract) this is the array helper that stores the configuration for the repository.
-* *results* -- (mixed) these are the results that will be returned by the method call. This will only be filled on events which occur on "post".
+* *results* -- (mixed) these are the results that will be returned by the method call. This will only be filled with events which occur on "post".
 * *self* -- (RepositoryContract) this is the repository it's self.
-
- 
+* *options* -- (Array) these are the options that are set in the repository.
+* *optionOverrides* -- (Array) these are the option overrides that were passed to the method call.
+* *options* -- (Array) these are the options that are set in the repository.
+* *entitiesShareConfigs* -- (Boolean) whether or not entities should share configs (this is an internal optimization method, and generally need not be tampered with).
+ * *frontEndOptions* -- (Array) the options passed from the front end to the method call.
