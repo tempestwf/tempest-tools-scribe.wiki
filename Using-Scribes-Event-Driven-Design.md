@@ -1,0 +1,103 @@
+# Forward
+
+Before and after everything Scribe does, an event is fired. The event contains all the critical information and the data used by Scribe to process the request. Classes you create to work with Scribe (Controllers, Repositories, and Entities) all will automatically detect on<event name> methods added to them, and call these methods as needed. Additionally, you can create your own event subscribers that listen to these events.
+
+This Event Driven Design means you can easily insert your own code into any part of Scribes functionality (All the way from Controller Events, to Repository Events, to Entity Events). Your code can manipulate any of the inputs or outputs of Scribe allowing you complete control to extend and modify Scribes functionality without having to directly modify or extend any of its base functionality.
+
+# Assigning Listeners the Easy Way
+
+Entities, Repositories, and Controllers in Scribe all have their own event managers, and they will automatically add themselves as listens to the event managers.
+
+This allows you to easily just add a method with the appropriate name (such as on prePersist) to a class and it will be fired.
+
+# Assigning Listeners the Hard Way
+
+You also can make and assign your own listener objects to the Entities, Repositories and Controllers.
+
+## Entities / Repositories
+
+Entities and Repositories have a Doctrine 2 Event Manager associated with them. You can access it by calling the method "getEventManager". Then you can add an event subscriber to the dedicated Event Manager by calling "addEventSubscriber({object})" on the Event Manager.
+
+See Doctrine docs here for more details:
+
+[events](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/reference/events.html)
+
+## Controllers
+
+Controllers use standard Laravel events. So to subscribe to controller events just call: "Event::subscribe{object});"
+
+See the Laravel documentation here:
+
+[events](https://laravel.com/docs/5.5/events)
+
+# Event Arguments
+
+All Scribe events have an ArrayObject of event arguments you can access. Any changes you make to these event arguments will be used within the application. In other words, by changing the data on the ArrayObject of arguments, you change the data Scribe will be used internally as part of its processing. This lets you insert your own logic via events to modify how Scribe behaves, as well as using events to trigger your own custom behaviors.
+
+
+## Controller Events
+
+Controller Events receive one argument of "$event". Call "$event->getEventArgs()" to get the ArrayObject that holds the arguments for the event.
+
+Listeners to controller events (including those that can be placed as methods on the controller its self) are as follows.
+
+* *onInit* -- runs before any controller action is called
+* *onPreIndex* -- runs before index action is called
+* *onPostIndex* -- runs after index action is called
+* *onPreStore* -- runs before store action is called
+* *onPostStore* -- runs after store action is called
+* *onPreShow* -- runs before show action is called
+* *onPostShow* -- runs after show action is called
+* *onPreUpdate* -- runs before update action is called
+* *onPostUpdate* -- runs after update action is called
+* *onPreDestroy* -- runs before destroy action is called
+* *onPostDestroy* -- runs after destroy action is called
+
+### Get Requests will have the following event args:
+
+* *self* -- (ControllerArrayHelperContract) this is the helper object that stores and manipulates all the information about the controller config.
+* *query* -- (Array) the frontend filter query used to filter index defaults.
+* *frontEndOptions* -- (Array) the options passed from the front end.
+* *controllerOptions* -- (Array) the current options set on the controller.
+* *overrides* -- (Array) option overrides that will be passed to the repository.
+* *controller* -- (ControllerContract) the controller being called.
+
+### Non Get Requests will have the following event args:
+
+* *self* -- (ControllerArrayHelperContract) this is the helper object that stores and manipulates all the information about the controller config.
+* *params* -- (Array) the params that will be passed to the repository to create/update/delete resources.
+* *frontEndOptions* -- (Array) the options passed from the front end.
+* *controllerOptions* -- (Array) the current options set on the controller.
+* *overrides* -- (Array) option overrides that will be passed to the repository.
+* *controller* -- (ControllerContract) the controller being called.
+
+## Repository Events
+
+Repositories fire the following events:
+
+* *preStart* -- runs at the start of any create/read/update/delete call to the repository.
+* *preStop* -- runs at the end of any create/read/update/delete call to the repository.
+* *preCreateBatch* -- runs beforce a batch takes place
+* *preCreate* -- runs beforce a single entity is manipulated.
+* *validateCreate* -- runs beforce a single entity is manipulated, intended for validation of the params passed.
+* *verifyCreate* -- runs beforce a single entity is manipulated, intended for verification of the params passed.
+* *processResultsCreate* -- runs after an interaction with the data base to give the developer the option to manipulate the results before returning them.
+* *postCreate* -- runs as a top level method call completes.
+
+Note: The following events are also dispatched, and work in an equivelent fasion to the create events above.
+
+* *postCreateBatch*
+* *preUpdateBatch*
+* *preUpdate*
+* *validateUpdate*
+* *verifyUpdate*
+* *processResultsUpdate*
+* *postUpdate*
+* *postUpdateBatch*
+* *preDeleteBatch*
+* *preDelete*
+* *validateDelete*
+* *verifyDelete*
+* *processResultsDelete*
+* *postDelete*
+* *postDeleteBatch*
