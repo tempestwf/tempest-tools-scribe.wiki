@@ -38,6 +38,8 @@ The signatures for these methods look like this:
      */
     public function bindAssociation(string $assignType = null, string $associationName, EntityContract $entityToBind =null, $force = false): void;
 ```
+
+```
 /**
      * @param string $fieldName
      * @param $value
