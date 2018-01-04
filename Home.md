@@ -20,7 +20,7 @@ Some of the key features of Scribe are as follows:
 * Control over what is returned from your requests -- Powerful configuration features for built-in transformers lets you return just the data you want from every request with minimal configuration required.
 * Portability -- Scribe is built to be easily ported to other frameworks.
 * Construction -- Scribe is built with best practices held firmly in mind.
-* Execution Speed -- Even more than best practices, Scribe is built to run as quickly as possible, and using it will prevent many common mistakes that can grind a web application to a halt.
+* Execution Speed -- Scribe is built to run as quickly as possible, and using it will prevent many common mistakes that can grind a web application to a halt.
 * Test Cases For Everything -- Everything Scribe does is included in a test case for easy reference on how to implement the feature.
 * Learning and Documentation -- We are in the process of providing fully detailed docs for all features of Scribe to make learning easier.
 
