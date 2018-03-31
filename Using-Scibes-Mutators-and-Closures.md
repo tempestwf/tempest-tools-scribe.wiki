@@ -55,6 +55,10 @@ The argument passed to these closures will contain:
 * *queryHelper* -- (QueryBuilderHelper) the query builder helper used by the repo.
 * *arrayHelper* -- (ArrayHelper) the array helper that has the shared information between the scribe components.
 * *params* -- (Array) params that were passed from the front end (such as filters queries, etc).
-* *key* -- (String) the key from the corresponding section of the Scribe config. This is discussed in more detail in the Special notes section above.
+* *key* -- (String) the key from the corresponding section of the Scribe config. This is discussed in more detail in the Special notes section above. Key will not be present in mutators or closures that relate to permissions applied to the config. It will extend by null, and value you return for it from the closure will be ignored.
 * *settings* -- (Array) these are the settings passed from the front end that are specifically relevant the mutator or closure currently in question. The same information can be found in the params element in the array that is passed to the mutator or closure, however, you don't have to dig for it if you look for it in settings. For instance, if a front-end query tries to pass in a placeholder's value, that value can be found in params['placeholders'][{placeholdername}]. However, if you are applying a mutator or a closure to a placeholder that corresponds with <placeholdername>, then the settings element will contain the same information can find in params['placeholders'][{placeholdername}].
-
+* *condition* -- (Array) conditions are only passed when the mutator or closure is applied to permissions in a config. It contains the condition that was passed from the front end filter query. For instance, if the permission is for the where clause, it may look like this: 
+```
+{"field":"t.name","type":"and","operator":"eq","arguments":["Where Test"]}
+```
+This corresponds to the filter parameters that were passed from the front end, that correspond to the filter for the t.name field. 
