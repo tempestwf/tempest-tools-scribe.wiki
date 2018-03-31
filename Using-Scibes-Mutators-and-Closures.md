@@ -20,3 +20,41 @@ The places that you can put Mutators and Closures are described elsewhere in the
 [Setting-Up-Your-Entities](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities)
 
 This section of the guide will explain what values are passed to various Mutators and Closures.
+
+# Repository Mutators and Closures
+## Special notes:
+Note that Mutators from Repos should return a key and a value. Returning an array with 2 items in it.
+The key will replace keys that were stored in the scribe config, such as the name of a placeholder, or the column name associated with a group by.
+
+For instead with a block like:
+
+```
+'groupBy'=>[
+	'fields'=>[
+		't.name'=>[
+			'settings'=>[
+				'mutate'=>function ($extra) {
+					return [$extra['key'].'Mutated', 'not used'];
+				},
+			]
+		]
+	]
+],
+```
+
+That is returned, will replace the 't.name' found in the config.
+
+## Data passed to Mutators and Closures in a Repo config
+
+The argument passed to these closures will contain:
+
+* *options* -- (Array) options that were set on the repo
+* *optionOverrides* -- (Array) option overrides that were passed to the repo when the method that triggered the Mutator or Closure was called.
+* *frontEndOptions* -- (Array) options passed from the front end.
+* *qb* -- (QueryBuilderDqlWrapper) the wrapper that Scribe uses to access the Doctrine Query Builder.
+* *queryHelper* -- (QueryBuilderHelper) the query builder helper used by the repo.
+* *arrayHelper* -- (ArrayHelper) the array helper that has the shared information between the scribe components.
+* *params* -- (Array) params that were passed from the front end (such as filters queries, etc).
+* *key* -- (String) the key from the corresponding section of the Scribe config. This is discussed in more detail in the Special notes section above.
+* *settings* -- (Array) these are the settings passed from the front end that are specifically relevant the mutator or closure currently in question. The same information can be found in the params element in the array that is passed to the mutator or closure, however, you don't have to dig for it if you look for it in settings. For instance, if a front-end query tries to pass in a placeholder's value, that value can be found in params['placeholders'][<placeholdername>]. However, if you are applying a mutator or a closure to a placeholder that corresponds with <placeholdername>, then the settings element will contain the same information can find in params['placeholders'][<placeholdername>].
+
