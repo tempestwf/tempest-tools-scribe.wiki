@@ -80,11 +80,11 @@ Repositories fire the following events:
 * *validateCreate* -- runs before a single entity is manipulated, intended for validation of the params passed.
 * *verifyCreate* -- runs before a single entity is manipulated, intended for verification of the params passed.
 * *processResultsCreate* -- runs after an interaction with the database to give the developer the option to manipulate the results before returning them.
-* *postCreate* -- runs as a top-level method call completes.
+* *postCreate* -- runs after each create
+* *postCreateBatch* -- runs after top level batch create finishes
 
 Note: The following events are also dispatched, and work in an equivalent fashion to the "create" events above.
 
-* *postCreateBatch*
 * *preUpdateBatch*
 * *preUpdate*
 * *validateUpdate*
