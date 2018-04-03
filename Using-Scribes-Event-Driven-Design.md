@@ -112,7 +112,6 @@ They will include the following:
 * *self* -- (RepositoryContract) this is the repository it's self.
 * *options* -- (Array) these are the options that are set in the repository.
 * *optionOverrides* -- (Array) these are the option overrides that were passed to the method call.
-* *options* -- (Array) these are the options that are set in the repository.
 * *entitiesShareConfigs* -- (Boolean) whether or not entities should share configs (this is an internal optimization method, and generally need not be tampered with).
  * *frontEndOptions* -- (Array) the options passed from the front end to the method call.
 
@@ -144,4 +143,11 @@ Entity Events get the following arguments.
 
 ### prePersist/postPersist
 
-Empty
+Just gets the base params described above.
+
+# Making your methods context sensitive
+
+If you want your event listeners to context-sensitive, in the same way, you can set values in the config you have a few options.
+
+1) You could pass custom options via your config for the context in question and then detect those in your method that is listening for the event. The configArrayHelper key of the event args config gives you access to currently active config, so you can always call: getArray() on the config helper to see what the current settings are for the config.
+2) You can check getTTPath() on the "self" key of the event args. This will let you know what context path was passed to the operation, and then you can write conditional code based around that.
