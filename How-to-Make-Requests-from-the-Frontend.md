@@ -7,11 +7,12 @@ Be aware that Scribe also has a powerful permissioning systems on the backend, s
 # Features of Frontend Requests
 
 ## Batching and Chaining
+
 Other solutions for RESTful API’s out of the box will only let you Create, Update and Delete one resource at a time, and do not let you delve into making changes to associated resources in the same request.
 
-This can be resource inefficient. Due to the overhead of having to make multiple requests, and the user experience can be impacted when multiple calls need to be made to the API in sequence to store all the needed information. This also requires developers to write custom code any time that more powerful endpoints beyond what is automatically supported is needed.
+This can be system resource inefficient. Due to the overhead of having to make multiple requests, and the user experience can be impacted when multiple calls need to be made to the API in sequence to store all the needed information. This also requires developers to write custom code any time that more powerful endpoints beyond what is automatically supported are needed.
 
-Furthermore you start to lose the simplicity and clarity that RESTful API’s provide when you need to create multiple end points for the same resource in order to support different types of requests from the front end.
+Furthermore, you start to lose the simplicity and clarity that RESTful API’s provide when you need to create multiple endpoints for the same resource in order to support different types of requests from the front end.
 
 Out of the box Scribe automatically supports Batching and Chaining, meaning that any number of entities may be created/updated/deleted with each request, and any associated entities (at any depth of association) may be created/updated/deleted as well.
 
@@ -31,7 +32,7 @@ This functionality allows an index to service any range of requests that the fro
 
 All data passed from the front end is processed as MySQL placeholders and uses additional vetting methods to prevent any sort of attack from taking place.
 
-Other solutions that offer similar, but less feature rich functionality make you pass in the filter parameters in the body of the get request. This is not standards compliant and will break many popular edge systems your infrastructure may have in place. Scribe allows you to pass the filter as the body of the get request, a json encoded query passed as a get parameter, or as a sequence of "get" parameters (most standards compliant option).
+Other solutions that offer similar, but less feature rich functionality make you pass in the filter parameters in the body of the get request. This is not standards compliant and will break many popular edge systems your infrastructure may have in place. Scribe allows you to pass the filter many different ways to meet your preference. For instance: as the body of the get request (least standards compliant and most like other systems), a json encoded query passed as a get parameter, or as a sequence of "get" parameters (most standards compliant option).
 
 # GET Requests
 
@@ -53,7 +54,7 @@ If "params" the query was passed as param syntax listed further down. By default
 
 ## Queries using Body or singleParam
 
-When uses these types of filters, include a "query" key at the top of your JSON. Inside that query may be the following sub keys.
+When using these types of filters, include a "query" key at the top of your JSON. Inside that query may be the following sub keys.
 
 ### where / having (array, Optional)
 
@@ -62,10 +63,10 @@ The where and having blocks work the same way, with one going to the where part 
 Include in this block pass a linear array of filters. The values you may put in the filters are as follows:
 
 * *field* -- (string) Field name with the alias of the table the field is on, such as t.id.
-* *type* -- ("and"|"or") Is it a an 'and' or an 'or' criteria.
+* *type* -- ("and"|"or") Specifiy if this criteeria a an 'and' or an 'or' criteria.
 * *operator* -- (string) An expression name that will be used to generate the operator. If operator is 'andX' or 'orX' then 'conditions' value with a nested list of conditions is used instead of the 'arguments' value. By default the following operators are allowed: 'andX', 'orX', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'in', 'notIn', 'isNull', 'isNotNull', 'like', 'notLike', 'between'.
-* *arguments* -- (mixed) Arguments to pass to the expression. If operator is 'andX' or 'orX' this is omitted. Conditions are used in instead. Generally just 1 argument is needed, for between operators use 2 arguments, and for in and notIn operators use a nested array of values -- 'arguments'=>[['<string>', '<string>']].
-* *conditions* -- (array) Contains an array of additional criteria. This nested array has the exact same structure as the block above it in this example. If operator is not 'andX' or 'orX' this is omitted. This allows condition nesting.
+* *arguments* -- (array|null, Optional) Arguments to pass to the expression. If operator is 'andX' or 'orX' this is omitted. Conditions are used in instead. Generally just 1 argument is needed, for "between" operators use 2 arguments, and for "in" and "notIn" operators use a nested array of values -- 'arguments'=>[['<string>', '<string>']].
+* *conditions* -- (array|null, Optional)  Contains an array of additional criteria. This nested array has the exact same structure as the block above it in this example. If operator is not 'andX' or 'orX' this is omitted. This allows conditional nesting.
 
 Example:
 
@@ -81,7 +82,7 @@ Example:
 ```
 ### orderBy (array, Optional)
 
-In this array pass keys that are the field name (including the table alias -- such as t.id) and the value is the direction of the order by (either: ASC or DESC).
+In this array passes keys that are the field name (including the table alias -- such as t.id) and the value is the direction of the order by (either: ASC or DESC).
 
 Example:
 
@@ -130,9 +131,7 @@ The basic option settings you can pass from the frontend are as follows:
 * *returnCount* -- (boolean|null, Defaults to true) Whether or not the count should be returned from and index action. 
 * *limit* -- (int|null, Defaults to 100) The limit to apply to the query (max number of rows that will be returned).  
 * *offset* -- (int|null, Default to 0) The offset for the query. If omitted index actions will return data starting at the first available row. 
-* *useGetParams* -- (boolean|null, Defaults to true) Whether or not to expect the params to be in discrete get params format as illustrated below.  You would not pass this option directly from the frontend -- it will instead be detected from if you called the url like so: <url>?queryLocation=params, or if you omitted the queryLocation all together. 
-
-There is also one additional option you can pass
+* *useGetParams* -- (boolean|null, Defaults to true) Whether or not to expect the params to be in discrete get params format as illustrated below.  You would not pass this option directly from the frontend -- it will instead be detected from if you called the url like so: <url>?queryLocation=params, or if you omitted the query location altogether. 
 
 Example:
 
@@ -145,11 +144,13 @@ Example:
 
 ```
 
-### resourceIds (array, Optional)
+There is also one additional option you can pass
+
+### resourceIds (array|null, Optional)
 
 In this array the key is the name of the resource id (as it would appear in the construction of the route in Laravel such as: users/{user}). The value is the placeholder name the key will be converted to. Placeholders created in this way will be added to the query as parameters for placeholders which the back end developer has put in the query to receive them.
 
-This array is automatically populated or appended to by the controller based on parameters passed through the url. The ability for the frontend to specify resourceIds is included for use with custom logic.
+This array is automatically populated or appended to by the controller based on parameters passed through the url. The ability for the frontend to specify resourceIds is included for use with custom logic only.
 
 ## GET Example of what is Possible with Body or singleParam
 
@@ -243,6 +244,8 @@ $frontEndQueryToGet = [
 
 All the same, functionality detailed above when using Body or SingleParam style filters is also available for passing in discrete get params to filter the results of a request.
 
+Note: In field names always replace the dot (such as t.name) with a dash.
+
 The following details how to pass your filter and options from the frontend as discrete params instead of as a json encoded string.
 
 Example:
@@ -263,21 +266,21 @@ Where or having:
 
 The optional number at the end is so you can have conditions that are are identical in key name, but have different values.
 
-The first string is the operator name, and the second string is the "field name".
+The first string placeholder above is the operator name, and the second string is the "field name".
 
-If the where operator is "in" or "between" then use an array for the addition arguments: IE:
+If the where operator is "in" or "between" then use an array for the addition arguments, IE:
 
 ```
 <and|or>_<where|having>_<string>_<string>_<?int>[]=value1
 <and|or>_<where|having>_<string>_<string>_<?int>[]=value2
 ```
 
-Example: 
+Example Non Array Values: 
 ```
 and_where_eq_t-name=bob
 and_where_eq_t-name_2=rob
 ```
-Example: 
+Example Array Values: 
 ```
 and_where_in_t-name[]=bob
 and_where_in_t-name[]=rob
@@ -293,8 +296,6 @@ and_where_between_t-id[]=2
 
 The above example would search for a range between 1 and 2.
 
-Note: In field names always replace the dot (such as t.name) with a dash.
-
 When using an andX or orX operator. Json encode the value using standard syntax described above
 
 Example: 
@@ -308,7 +309,7 @@ orderBy:
 ```
 orderBy_<string>=<ASC|DESC>
 ```
-The first string is the field name with the table alias (such as t-id), the value is the direction to order by.
+The first string placeholder in the example is the field name with the table alias (such as t-id), the value is the direction to order by.
 
 Example: 
 ```
@@ -322,7 +323,7 @@ groupBy:
 groupBy[]=<string>
 ``` 
 
-The strings are the field names with the table alias (such as t-id).
+The strings placeholder in the example are the field names with the table alias (such as t-id).
 
 Example: 
 ```
@@ -335,7 +336,7 @@ placeholder:
 ```
 placeholder_<string>_<?string>=<mixed>
 ```
-The first string is the placeholder name. The second string is an optional placeholder type.
+The first string in the example is the placeholder name. The second string is an optional placeholder type.
 
 Example: 
 ```
@@ -357,14 +358,15 @@ option_returnCount=1
 option_limit=1
 option_offset=1
 ```
+
 # Non GET Requests
 
-Feature Batching and Chaining and a standardized way of dealing with whole object graphs of resources from the frontend.
+These type of requests feature Batching and Chaining and a standardized way of dealing with whole object graphs of resources from the frontend.
 
 Here are some important notes:
 
 * *POST* -- with POST requests you may either pass a linear array containing sub arrays full of params (for a batch of resources, one in each sub-array), or you may pass just key-value pairs of params to create just one resource.
-* *PUT* -- with a PUT request you may pass a resource id to the URL (such as /users/{user}) to update a single resource, or you may pass an array of params and use a URL where the resource id is batch (such as /users/batch) to update multiple resources with one request.
+* *PUT* -- with a PUT request you may pass a resource id to the URL (such as /users/{user}) to update a single resource, or you may pass an array of params and use a URL where the resource id is "batch" (such as /users/batch) to update multiple resources with one request.
 * *DELETE* -- DELETE requests work the same way as PUT requests (described above).
 
 Non GET Requests can use either simplifiedParams or not. simplifiedParams are not quite as efficiently processed on the backend, but they are simpler to work with. simplifiedParams analyze the data you pass from the front end to convert to standard params on the back end.
@@ -375,7 +377,7 @@ All Non Get Requests have up to 2 blocks in the request.
 
 This holds the params that will be converted to values stored on resources on the back end.
 
-Params will contain key-value pairs in them. The keys are the names of fields or associations. If the key is a field then the value is the value to set that field to. If the key is an association, then the value is either a scalar value that corresponds to an id of an associated resources in the database (used in instances where you are assigning a resource to an association without altering it) or the value is an array containing information about the resource/s being manipulated or created an then assigned to the association. The way these association related arrays are formatted depends on whether you are using verbose or simplified params for the request.
+Params will contain key-value pairs in them. The keys are the names of fields or associations. If the key is a field then the value is the value to set that field to. If the key is an association, then the value is either a scalar value that corresponds to an id of an associated resources in the database (used in instances where you are assigning a resource to an association without altering it) or the value is an associate array containing information about the resource/s being manipulated or created and then assigned to the association. The way these association related arrays are formatted depends on whether you are using verbose or simplified params for the request.
 
 More details are below.
 
@@ -397,7 +399,7 @@ If set to true then data will be rolled back instead of committed. This lets you
 
 * *completeness* -- ("full" | "limited" | "minimal" | "none" | null, Defaults to "full") if "full" then all data will be shown so long as it wouldn't trigger an infinite loop (relations between entities are omitted as soon as they loop back on them selves), if "limited" then all data will be shown but relations leading to already processed entities will not be shown, if "minimal" the same entity will never be shown twice in the return and an empty array will be in its place, if "none" nothing is returned.
 * *maxDepth* -- (int|null, Optional) How deep should the to array go. You can use this option to prevent unnecessary levels of depth in your return. Tested in: testToArrayBasicFunctionality
-* *excludeKeys'* -- (string, Optional) Each string is the name of a field or association that should be returned in the resulting array from the back end. Use this to prevent certain keys from being converted to array to trim the return. 
+* *excludeKeys'* -- (string, Optional) Each string is the name of a field or association that should not be returned in the resulting array from the back end. Use this to prevent certain keys from being converted to array to trim the return. 
 * *allowOnlyRequestedParams* -- (boolean|null, Defaults to true) If true only the params that you requested to be changed on the affected entities will be shown on the return. This filters out any fields or associations that you did not request to be changed directly with this request. 
 * *forceIncludeKeys* -- (string, Defaults to: ['id']) These are keys to include in the result even if you didn't request to change them. 
 
@@ -432,7 +434,7 @@ The top level of a verbose post request is either an associative array containin
 
 ## Verbose PUT and DELETE Requests
 
-With these requests, you may pass a resource id to the URL (such as /users/{user}) to update a single resource, or you may pass an array of params and use a URL where the resource id is batch (such as /users/batch) to update multiple resources with one request.
+With these requests, you may pass a resource id to the URL (such as /users/{user}) to update a single resource, or you may pass an array of params and use a URL where the resource id is "batch" (such as /users/batch) to update multiple resources with one request.
 
 In a batch request, the top level array is an associative array where each key is the id of resource to retrieve and manipulate. In a non-batch request, the top level array is an associate array where the keys and values relate to a single resource.
 
@@ -442,8 +444,8 @@ Verbose Associations contain an array where the keys are a type of action to tak
 
 The options are:
 
-* *create* -- This means that we are going to create a new resource and assign it to the association. When this happens the value of the association should be a linear array, containing sub arrays in it, with each array containing params to be used in creating a new entity.
-* *read* -- This means we are going to read an Entity/s an assign them to the association. The array placed here should have keys that represent the ids of the Entities to be assigned, and values that are an array that only includes an assignType.
+* *create* -- This means that we are going to create a new resource and assign it to the association. When this happens the value of the association should be a linear array, containing sub arrays in it, with each subarray containing params to be used in creating a new entity.
+* *read* -- This means we are going to read an Entity/s and assign them to the association. The array placed here should have keys that represent the ids of the Entities to be assigned, and values that are an array that only includes an assignType.
 * *update* -- These work the same as *read* except the value array can also include key-value pairs that relate to fields and associations on the associated Entity that will result in that Entity's properties being changed and persisted by the request.
 * *delete* -- Works the same as *read* accept any Entity being retrieved in this manner will also be deleted.
 
@@ -482,13 +484,13 @@ Example: Create an album in a batch request using POST, chain a new artist on to
 		"artist": {
 			"create": [{
 				"name": "BEETHOVEN",
-				"assignType": "set"
+				"assignType": "set" //calls setArtist method to assign the artist to the album
 			}]
 		},
 		"users": {
 			"read": {
 				"1": {
-					"assignType": "addSingle"
+					"assignType": "addSingle" // Calls addUser method to add the user to the album
 				}
 			}
 		}
@@ -523,11 +525,11 @@ Example: update artist with an id of 1, then update an album with an id of 1 to 
 ```
 {
 	"params": {
-		"1": {
+		"1": { // Effects artist with an id of 1
 			"name": "The artist formerly known as BEETHOVEN",
 			"albums": {
 				"update": {
-					"1": {
+					"1": { // Updates an asociated alumb with an id of 1
 						"name": "Kick Ass Piano Solos!"
 					}
 				}
@@ -562,7 +564,7 @@ Example: Remove an album from an artist as part of an update request
  			"albums": {
  				"update": {
  					"1": {
- 						"assignType": "removeSingle"
+ 						"assignType": "removeSingle" // Calls removeAlbum method on the artist to remove it
  					}
  				}
  			}
@@ -589,21 +591,21 @@ Example: With a DELETE request remove a artist and an album related to it
 
 # Using simplified params
 
-To use simplified params on your non get request pass an option of "simplifiedParams":true in your json request.
+To use simplified params on your non get request pass an option of "simplifiedParams":true in your json request. This also can be set to be defaultly on by the backend developer (recommended).
 
 When simplified params is on Scribe will inspect your request and make the best guess about how to turn it into verbose params.
 
-Sometimes you will need to add hints because it's default guess can't always be the right one.
+Sometimes you will need to add hints because it's default guess can't always be the right one. I have listed below the circumstances when you will need to add a hint.
 
-In simplified params, instead of ever using array keys of "create", "read", "update", "delete", or keys that represent the id of an entity, you simply use arrays where the keys relate only to fields and associations of the entities.
+In simplified params, instead of using array keys of "create", "read", "update", "delete", or keys that represent the id of an entity, you simply use arrays where the keys relate only to fields and associations of the entities.
 
 As with verbose params you may include an id value on an association field to read it from the db and assign it to the association without modifying it.
 
-Same the rules about batching, vs accessing a single entity are the same as they are for verbose params.
+The rules about batching, vs accessing a single entity are the same as they are for verbose params.
 
 ## chainType ("create", "read", "update", "delete")
 
-Sometimes you need to hint simplified params what you want to do. A "chainType" key can be passed to let Scribe know what kind of chain you are attempting to do. The "chainType" may be: "create", "read", "update", "delete".
+Sometimes you need to hint using the simplified params what you want to do. A "chainType" key can be passed to let Scribe know what kind of chain you are attempting to do. The "chainType" may be: "create", "read", "update", "delete".
 
 The only one that is needed to be included generally is "delete". This will let scribe know that when you are done dealing with the associated entity in question, it should be deleted.
 
@@ -619,28 +621,28 @@ assignType is never used at the top level params of a request.
 
 ## creates
 
-With simplified params, if you include an array that does not have an id in it, it will result in a "create" which a new entity is made based on the passed in params.
+With simplified params, if you include an array that does not have an id in it, it will result in a "create" during which a new entity is made based on the passed in params.
 
-Example as code:
+Example:
 ```
-$creates = [ // Note lack of id triggers create
-    [
-        '<string>'=>'<mixed>', // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-    ]
-];
+[ // Note lack of id triggers create
+    {
+        "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+    }
+]
 ```
 
 ## reads
 
-As mentioned above reads can be done by just include a id, instead of a whole array on an association. They also can be accomplished with an array that only has a "id" in it.
+As mentioned above reads can be done by just including an id, instead of a whole array on an association. They also can be accomplished with an array that only has an "id" in it.
 
-Example as code:
+Example :
 ```
-$read= [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-    ]
-];
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+    }
+]
 
 ```
 
@@ -651,12 +653,12 @@ If you include an id, and other field values, it will trigger an update, where t
 
 Example as code:
 ```
-$updates = [ // Including an id triggers an update when there is another field referenced
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>'<mixed>', // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-    ]
-];
+[ // Including an id triggers an update when there is another field referenced
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+        "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+    }
+]
 
 ```
 
@@ -666,11 +668,11 @@ Deletes work the same as reads, but they need a hint of "chainType":"delete"
 
 Example as code
 ```
-$deletes = [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-    ]
-];
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+    }
+]
 ```
 
 # Lots of examples as code
@@ -680,147 +682,155 @@ This section contains a long block of code with examples of simplified params as
 ```
 // Simplified Param Syntax for Create Update and Delete. To activate pass a frontend option of 'simplifiedParams'=>true
 
-$creates = [ // Note lack of id triggers create
-    [
-        '<string>'=>'<mixed>', // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-    ]
-];
+// creates
+[ // Note lack of id triggers create
+    {
+        "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+    }
+]
 
-$updates = [ // Including an id triggers an update when there is another field referenced
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>'<mixed>', // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-    ]
-];
+// updates
+[ // Including an id triggers an update when there is another field referenced
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+        "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+    }
+]
 
-$deletes = [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-    ]
+// deletes
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+    }
 ];
 
 
 // Chaining Examples:
-// Note: These are all chains from inside a update action
+// Note: These are all example chains from inside an update action
+// singleAssociationCreate
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+        "<string>":{ //Association name. Note the lack of the id triggers the create. This automatically triggers an assignType='set' (used with *ToOne type relationships). If you included an array of arrays it would trigger a assignType=addSingle one for each element in the array (used with *ToMany relationships)
+            "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+        },
+    }
+]
+// singleAssociationUpdate
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+        "<string>":{ //Association name. Note the id and the field means it's an update
+            "id":"<string|int>", // The id of the entity being accessed.
+            "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+        },
+    }
+]
 
-$singleAssociationCreate = [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>[ //Association name. Note the lack of the id triggers the create. This automatically triggers an assignType='set' (used with *ToOne type relationships). If you included an array of arrays it would trigger a assignType=addSingle (used with *ToMany relationships)
-            '<string>'=>'<mixed>', // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-        ],
-    ]
-];
-
-$singleAssociationUpdate = [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>[ //Association name. Note the id and the field means it's an update
-            'id'=>'<string|int>', // The id of the entity being accessed.
-            '<string>'=>'<mixed>', // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-        ],
-    ]
-];
-
-$singleAssociationRead = [
-    [
+// singleAssociationRead
+[
+    {
         'id'=>'<string|int>', // The id of the entity being accessed.
         '<string>'=>[ //Association name. Note  just using the id triggers a read and then assigns the entity to the association
             'id'=>'<string|int>', // The id of the entity being accessed.
         ],
     ]
-];
+]
 
-$singleAssociationDelete = [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>[ //Association name. Note that specifying chainType=delete triggers a delete
-            'id'=>'<string|int>', // The id of the entity being accessed.
-            'chainType'=>'delete' // This instructs Scribe to delete the associated entity.
-        ],
-    ]
-];
+// singleAssociationDelete
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+        "<string>":{ //Association name. Note that specifying chainType=delete triggers a delete
+            "id":"<string|int>", // The id of the entity being accessed.
+            "chainType":"delete" // This instructs Scribe to delete the associated entity.
+        },
+    }
+]
 
-// When you are chaining to a *ToMany relationship you use an array of arrays to trigger a addSingle assign type.
-$multipleAssociationCreate = [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>[ //Association name. Note the lack of the id triggers the create. These will automatically be added to the association with the same assignment behaviour as assignType=>addSingle
-            [
-                '<string>'=>'<mixed>', // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-            ],
-        ]
-    ]
-];
+// When you are chaining to a *ToMany relationship you use an array of arrays to automatically trigger an addSingle assign type.
+// multipleAssociationCreate
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+        "<string>":{ //Association name. Note the lack of the id triggers the create. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
+            {
+                "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+            },
+        }
+    }
+]
+// multipleAssociationUpdate
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+        "<string>":{ //Association name. Note the id and the field means it"s an update. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
+            {
+                "id":"<string|int>", // The id of the entity being accessed.
+                "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+            },
+        }
+    }
+]
+// singleAssociationRead
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+        "<string>":{ //Association name. Note the just using the id triggers a read and then assigns the entity to the association. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
+            {
+                "id":"<string|int>",
+            },
+        }
+    }
+]
+// singleAssociationReadSimplierStill
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+        "<string>":"<string|int>" // With the key as the association name and the value as an id it will automatically read the associated entity. This is simplified version of the above example
+    }
+]
+// singleAssociationDelete
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+        "<string>":{ //Association name. Note that specifying chain type delete triggers a delete. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
+            {
+                "id":"<string|int>", // The id of the entity being accessed.
+                "chainType":"delete" // This instructs Scribe to delete the associated entity.
+            },
+        }
+    }
+]
 
-$multipleAssociationUpdate = [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>[ //Association name. Note the id and the field means it's an update. These will automatically be added to the association with the same assignment behaviour as assignType=>addSingle
-            [
-                'id'=>'<string|int>', // The id of the entity being accessed.
-                '<string>'=>'<mixed>', // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-            ],
-        ]
-    ]
-];
+// Any update, read or delete chain can cause the entity referenced to be removed instead of added to the association by using "assignType":"removeSingle". You can also use "remove" if you have a plural in the name of your method on the entity -- IE: removeUser vs removeUsers
+// singleAssociationRead
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+        "<string>":{  //Association name. Note the just using the id triggers a read and then assigns the entity to the association. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
+            {
+                "id":"<string|int>", // The id of the entity being accessed.
+                "assignType":"removeSingle" // This triggers script to remove the associated entity form it"s parent.
+            },
+        }
+    }
+]
 
-$singleAssociationRead = [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>[ //Association name. Note the just using the id triggers a read and then assigns the entity to the association. These will automatically be added to the association with the same assignment behaviour as assignType=>addSingle
-            [
-                'id'=>'<string|int>',
-            ],
-        ]
-    ]
-];
-
-$singleAssociationReadSimplierStill = [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>'<string|int>' // With the key as the association name and the value as an id it will automatically read the associated entity. This is simplified version of the above example
-    ]
-];
-
-$singleAssociationDelete = [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>[ //Association name. Note that specifying chain type delete triggers a delete. These will automatically be added to the association with the same assignment behaviour as assignType=>addSingle
-            [
-                'id'=>'<string|int>', // The id of the entity being accessed.
-                'chainType'=>'delete' // This instructs Scribe to delete the associated entity.
-            ],
-        ]
-    ]
-];
-
-// Any update, read or delete chain can cause the entity referenced to be removed instead of added to the association by using 'assignType'=>'removeSingle'. You can also use 'remove' if you have a plural in the name of your method on the entity -- IE: removeUser vs removeUsers
-$singleAssociationRead = [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>[  //Association name. Note the just using the id triggers a read and then assigns the entity to the association. These will automatically be added to the association with the same assignment behaviour as assignType=>addSingle
-            [
-                'id'=>'<string|int>', // The id of the entity being accessed.
-                'assignType'=>'removeSingle' // This triggers script to remove the associated entity form it's parent.
-            ],
-        ]
-    ]
-];
-
-// Some times you want to update an entity through an association, but you don't want to trigger any assignType (because if you trigger an assignType you will be adding the same entity to an association that already exists).
-$multipleAssociationUpdateWithOutAddingIt = [
-    [
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>[ //Association name. Note the id and the field means it's an update. These will automatically be added to the association with the same assignment behaviour as assignType=>addSingle
-            [
-                'id'=>'<string|int>', // The id of the entity being accessed.
-                '<string>'=>'<mixed>', // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-                'assignType'=>'null' // This causes the entity to be updated, but not assigned to the parent entity through the association.
-            ],
-        ]
-    ]
-];
+// Sometimes you want to update an entity through an association, but you don"t want to trigger any assignType (because if you trigger an assignType you will be adding the same entity to an association that already exists).
+// multipleAssociationUpdateWithOutAddingIt
+[
+    {
+        "id":"<string|int>", // The id of the entity being accessed.
+        "<string>":{ //Association name. Note the id and the field means it"s an update. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
+            {
+                "id":"<string|int>", // The id of the entity being accessed.
+                "<string>":"<mixed>", // Field name and value to set it to too. Can also be an association with an array of data relating to the association.
+                "assignType":"null" // This causes the entity to be updated, but not assigned to the parent entity through the association.
+            },
+        }
+    }
+]
 ```
 
 # Examples of simplified params with JSON requests
