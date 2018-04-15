@@ -626,8 +626,7 @@ With simplified params, if you include an array that does not have an id in it, 
 Example:
 ```
 {
-	"params": [
-	[ // Note lack of id triggers create
+	"params": [// Note lack of id triggers create
 		{
 			"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
 		}
