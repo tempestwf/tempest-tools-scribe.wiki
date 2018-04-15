@@ -638,12 +638,13 @@ As mentioned above reads can be done by just including an id, instead of a whole
 
 Example :
 ```
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-    }
-]
-
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+		}
+	]
+}
 ```
 
 
@@ -653,13 +654,14 @@ If you include an id, and other field values, it will trigger an update, where t
 
 Example as code:
 ```
-[ // Including an id triggers an update when there is another field referenced
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-        "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-    }
-]
-
+{
+	"params": [ // Including an id triggers an update when there is another field referenced
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+			"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+		}
+	]
+}
 ```
 
 ## deletes
@@ -668,11 +670,13 @@ Deletes work the same as reads, but they need a hint of "chainType":"delete"
 
 Example as code
 ```
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-    }
-]
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+		}
+	]
+}
 ```
 
 # Lots of examples as code
@@ -683,20 +687,22 @@ This section contains a long block of code with examples of simplified params as
 // Simplified Param Syntax for Create Update and Delete. To activate pass a frontend option of 'simplifiedParams'=>true
 
 // creates
-[ // Note lack of id triggers create
-    {
-        "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-    }
-]
-
+{
+	"params": [ // Note lack of id triggers create
+		{
+			"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+		}
+	]
+}
 // updates
-[ // Including an id triggers an update when there is another field referenced
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-        "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-    }
-]
-
+{
+	"params": [ // Including an id triggers an update when there is another field referenced
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+			"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+		}
+	]
+}
 // deletes
 [
     {
@@ -708,129 +714,146 @@ This section contains a long block of code with examples of simplified params as
 // Chaining Examples:
 // Note: These are all example chains from inside an update action
 // singleAssociationCreate
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-        "<string>":{ //Association name. Note the lack of the id triggers the create. This automatically triggers an assignType='set' (used with *ToOne type relationships). If you included an array of arrays it would trigger a assignType=addSingle one for each element in the array (used with *ToMany relationships)
-            "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-        },
-    }
-]
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+			"<string>":{ //Association name. Note the lack of the id triggers the create. This automatically triggers an assignType='set' (used with *ToOne type relationships). If you included an array of arrays it would trigger a assignType=addSingle one for each element in the array (used with *ToMany relationships)
+				"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+			},
+		}
+	]
+}
 // singleAssociationUpdate
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-        "<string>":{ //Association name. Note the id and the field means it's an update
-            "id":"<string|int>", // The id of the entity being accessed.
-            "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-        },
-    }
-]
-
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+			"<string>":{ //Association name. Note the id and the field means it's an update
+				"id":"<string|int>", // The id of the entity being accessed.
+				"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+			},
+		}
+	]
+}
 // singleAssociationRead
-[
-    {
-        'id'=>'<string|int>', // The id of the entity being accessed.
-        '<string>'=>[ //Association name. Note  just using the id triggers a read and then assigns the entity to the association
-            'id'=>'<string|int>', // The id of the entity being accessed.
-        ],
-    ]
-]
-
+{
+	"params": [
+		{
+			'id'=>'<string|int>', // The id of the entity being accessed.
+			'<string>'=>[ //Association name. Note  just using the id triggers a read and then assigns the entity to the association
+				'id'=>'<string|int>', // The id of the entity being accessed.
+			],
+		]
+	]
+}
 // singleAssociationDelete
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-        "<string>":{ //Association name. Note that specifying chainType=delete triggers a delete
-            "id":"<string|int>", // The id of the entity being accessed.
-            "chainType":"delete" // This instructs Scribe to delete the associated entity.
-        },
-    }
-]
-
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+			"<string>":{ //Association name. Note that specifying chainType=delete triggers a delete
+				"id":"<string|int>", // The id of the entity being accessed.
+				"chainType":"delete" // This instructs Scribe to delete the associated entity.
+			},
+		}
+	]
+}
 // When you are chaining to a *ToMany relationship you use an array of arrays to automatically trigger an addSingle assign type.
 // multipleAssociationCreate
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-        "<string>":{ //Association name. Note the lack of the id triggers the create. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
-            {
-                "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-            },
-        }
-    }
-]
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+			"<string>":{ //Association name. Note the lack of the id triggers the create. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
+				{
+					"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+				},
+			}
+		}
+	]
+}
 // multipleAssociationUpdate
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-        "<string>":{ //Association name. Note the id and the field means it"s an update. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
-            {
-                "id":"<string|int>", // The id of the entity being accessed.
-                "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-            },
-        }
-    }
-]
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+			"<string>":{ //Association name. Note the id and the field means it"s an update. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
+				{
+					"id":"<string|int>", // The id of the entity being accessed.
+					"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+				},
+			}
+		}
+	]
+}	
 // singleAssociationRead
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-        "<string>":{ //Association name. Note the just using the id triggers a read and then assigns the entity to the association. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
-            {
-                "id":"<string|int>",
-            },
-        }
-    }
-]
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+			"<string>":{ //Association name. Note the just using the id triggers a read and then assigns the entity to the association. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
+				{
+					"id":"<string|int>",
+				},
+			}
+		}
+	]
+}
 // singleAssociationReadSimplierStill
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-        "<string>":"<string|int>" // With the key as the association name and the value as an id it will automatically read the associated entity. This is simplified version of the above example
-    }
-]
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+			"<string>":"<string|int>" // With the key as the association name and the value as an id it will automatically read the associated entity. This is simplified version of the above example
+		}
+	]
+}
 // singleAssociationDelete
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-        "<string>":{ //Association name. Note that specifying chain type delete triggers a delete. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
-            {
-                "id":"<string|int>", // The id of the entity being accessed.
-                "chainType":"delete" // This instructs Scribe to delete the associated entity.
-            },
-        }
-    }
-]
-
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+			"<string>":{ //Association name. Note that specifying chain type delete triggers a delete. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
+				{
+					"id":"<string|int>", // The id of the entity being accessed.
+					"chainType":"delete" // This instructs Scribe to delete the associated entity.
+				},
+			}
+		}
+	]
+}
 // Any update, read or delete chain can cause the entity referenced to be removed instead of added to the association by using "assignType":"removeSingle". You can also use "remove" if you have a plural in the name of your method on the entity -- IE: removeUser vs removeUsers
 // singleAssociationRead
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-        "<string>":{  //Association name. Note the just using the id triggers a read and then assigns the entity to the association. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
-            {
-                "id":"<string|int>", // The id of the entity being accessed.
-                "assignType":"removeSingle" // This triggers script to remove the associated entity form it"s parent.
-            },
-        }
-    }
-]
-
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+			"<string>":{  //Association name. Note the just using the id triggers a read and then assigns the entity to the association. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
+				{
+					"id":"<string|int>", // The id of the entity being accessed.
+					"assignType":"removeSingle" // This triggers script to remove the associated entity form it"s parent.
+				},
+			}
+		}
+	]
+}
 // Sometimes you want to update an entity through an association, but you don"t want to trigger any assignType (because if you trigger an assignType you will be adding the same entity to an association that already exists).
 // multipleAssociationUpdateWithOutAddingIt
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-        "<string>":{ //Association name. Note the id and the field means it"s an update. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
-            {
-                "id":"<string|int>", // The id of the entity being accessed.
-                "<string>":"<mixed>", // Field name and value to set it to too. Can also be an association with an array of data relating to the association.
-                "assignType":"null" // This causes the entity to be updated, but not assigned to the parent entity through the association.
-            },
-        }
-    }
-]
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+			"<string>":{ //Association name. Note the id and the field means it"s an update. These will automatically be added to the association with the same assignment behavior as assignType:addSingle
+				{
+					"id":"<string|int>", // The id of the entity being accessed.
+					"<string>":"<mixed>", // Field name and value to set it to too. Can also be an association with an array of data relating to the association.
+					"assignType":"null" // This causes the entity to be updated, but not assigned to the parent entity through the association.
+				},
+			}
+		}
+	]
+}
 ```
 
 # Examples of simplified params with JSON requests
@@ -913,7 +936,7 @@ Note that in the same manner you can batch PUT requests, or have them access a s
 }
 ```
 
-Example with a DELETE request. Delete an album and the artist it is associate with
+Example with a DELETE request. Delete an album and the artist it is associated with
 The url might look like: /albums/batch
 
 ```
