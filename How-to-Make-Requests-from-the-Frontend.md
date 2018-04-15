@@ -625,11 +625,17 @@ With simplified params, if you include an array that does not have an id in it, 
 
 Example:
 ```
-[ // Note lack of id triggers create
-    {
-        "<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
-    }
-]
+{
+	"params": [
+	[ // Note lack of id triggers create
+		{
+			"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
+		}
+	],
+	"options": {
+		"simplifiedParams": true
+	}
+}
 ```
 
 ## reads
@@ -643,7 +649,10 @@ Example :
 		{
 			"id":"<string|int>", // The id of the entity being accessed.
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 ```
 
@@ -660,7 +669,10 @@ Example as code:
 			"id":"<string|int>", // The id of the entity being accessed.
 			"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 ```
 
@@ -675,7 +687,10 @@ Example as code
 		{
 			"id":"<string|int>", // The id of the entity being accessed.
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 ```
 
@@ -692,7 +707,10 @@ This section contains a long block of code with examples of simplified params as
 		{
 			"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 // updates
 {
@@ -701,15 +719,22 @@ This section contains a long block of code with examples of simplified params as
 			"id":"<string|int>", // The id of the entity being accessed.
 			"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 // deletes
-[
-    {
-        "id":"<string|int>", // The id of the entity being accessed.
-    }
-];
-
+{
+	"params": [
+		{
+			"id":"<string|int>", // The id of the entity being accessed.
+		}
+	],
+	"options": {
+		"simplifiedParams": true
+	}
+}
 
 // Chaining Examples:
 // Note: These are all example chains from inside an update action
@@ -722,7 +747,10 @@ This section contains a long block of code with examples of simplified params as
 				"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
 			},
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 // singleAssociationUpdate
 {
@@ -734,7 +762,10 @@ This section contains a long block of code with examples of simplified params as
 				"<string>":"<mixed>", // Field name and value to set it to too. Can also be a association with an array of data relating to the association.
 			},
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 // singleAssociationRead
 {
@@ -745,7 +776,10 @@ This section contains a long block of code with examples of simplified params as
 				'id'=>'<string|int>', // The id of the entity being accessed.
 			],
 		]
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 // singleAssociationDelete
 {
@@ -757,7 +791,10 @@ This section contains a long block of code with examples of simplified params as
 				"chainType":"delete" // This instructs Scribe to delete the associated entity.
 			},
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 // When you are chaining to a *ToMany relationship you use an array of arrays to automatically trigger an addSingle assign type.
 // multipleAssociationCreate
@@ -771,7 +808,10 @@ This section contains a long block of code with examples of simplified params as
 				},
 			}
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 // multipleAssociationUpdate
 {
@@ -785,7 +825,10 @@ This section contains a long block of code with examples of simplified params as
 				},
 			}
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }	
 // singleAssociationRead
 {
@@ -798,7 +841,10 @@ This section contains a long block of code with examples of simplified params as
 				},
 			}
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 // singleAssociationReadSimplierStill
 {
@@ -807,7 +853,10 @@ This section contains a long block of code with examples of simplified params as
 			"id":"<string|int>", // The id of the entity being accessed.
 			"<string>":"<string|int>" // With the key as the association name and the value as an id it will automatically read the associated entity. This is simplified version of the above example
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 // singleAssociationDelete
 {
@@ -821,7 +870,10 @@ This section contains a long block of code with examples of simplified params as
 				},
 			}
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 // Any update, read or delete chain can cause the entity referenced to be removed instead of added to the association by using "assignType":"removeSingle". You can also use "remove" if you have a plural in the name of your method on the entity -- IE: removeUser vs removeUsers
 // singleAssociationRead
@@ -836,7 +888,10 @@ This section contains a long block of code with examples of simplified params as
 				},
 			}
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 // Sometimes you want to update an entity through an association, but you don"t want to trigger any assignType (because if you trigger an assignType you will be adding the same entity to an association that already exists).
 // multipleAssociationUpdateWithOutAddingIt
@@ -852,7 +907,10 @@ This section contains a long block of code with examples of simplified params as
 				},
 			}
 		}
-	]
+	],
+	"options": {
+		"simplifiedParams": true
+	}
 }
 ```
 
@@ -936,7 +994,7 @@ Note that in the same manner you can batch PUT requests, or have them access a s
 }
 ```
 
-Example with a DELETE request. Delete an album and the artist it is associated with
+Example with a DELETE request. Delete an album and the artist it is associate with
 The url might look like: /albums/batch
 
 ```
