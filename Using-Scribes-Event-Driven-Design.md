@@ -108,7 +108,8 @@ They will include the following:
 * *params* -- (Array) these are the params that were passed to the method
 * *arrayHelper* -- (ArrayHelperContract) this is the shared array helper used at all levels of the Scribe stack.
 * *configArrayHelper* -- (QueryBuilderHelperContract) this is the array helper that stores the configuration for the repository.
-* *results* -- (mixed) these are the results that will be returned by the method call. This will only be filled with events which occur on "post".
+* *results* -- (EntityContract[]) these are the results that will be returned by the method call. 
+* *lastResult* -- (EntityContract) the last entity made by the repo.
 * *self* -- (RepositoryContract) this is the repository it's self.
 * *options* -- (Array) these are the options that are set in the repository.
 * *optionOverrides* -- (Array) these are the option overrides that were passed to the method call.
