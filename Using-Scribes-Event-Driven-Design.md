@@ -108,6 +108,7 @@ They will include the following:
 * *params* -- (Array) these are the params that were passed to the method
 * *arrayHelper* -- (ArrayHelperContract) this is the shared array helper used at all levels of the Scribe stack.
 * *configArrayHelper* -- (QueryBuilderHelperContract) this is the array helper that stores the configuration for the repository.
+* *entity* -- (EntityContract) The entity that is about to be operated on, only present in update and delete
 * *results* -- (EntityContract[]) these are the results that will be returned by the method call. 
 * *lastResult* -- (EntityContract) the last entity made by the repo.
 * *self* -- (RepositoryContract) this is the repository it's self.
