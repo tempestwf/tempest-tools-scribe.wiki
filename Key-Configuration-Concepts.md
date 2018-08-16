@@ -36,15 +36,15 @@ Here is the simple example of the Tempest Tools Common Docs for blocks of an arr
 
 Scribe configs are contextual -- this means that the config block that is pulled and implemented for Scribe features can change depending on what context is set for the request.
 
-Contexts are set on routes, but these trickle down into the Scribe code and passed to the init method of Scribe components.
+Contexts are set on routes, but these trickle down into the Scribe code and are passed to the init method of Scribe components.
 
 The Init methods take a path and a fallback. The path is a list of keys in the config to go through to pull the proper block for the request; the fall back is an alternate path that can be used in place of the main path that as passed.
 
 This functionality allows your Scribe components to behave completely differently depending on the context of the request.
 
-Contexts can be anything you like; often they refer to the access level the request expects. For instance, a "guest" context request means that the config that is pulled for the Scribe components is out that should be used for guest users.
+Contexts can be anything you like; often they refer to the access level the request expects. For instance, a "guest" context request means that the config that is pulled for the Scribe components should be used for guest users.
 
-You also could have a context for when an API is being accessed from the web vs a mobile device, and, etc.
+You also could have a context for when an API is being accessed from the web vs a mobile device, and, etc, etc.
 
 Another common context is when you are accessing a resource (generally it's index), but you are accessing it through a parent resource -- for instance getting a list of albums owned by a user.
 
@@ -52,7 +52,7 @@ The skeleton application has examples of many contexts being used.
 
 [tempest-tools-skeleton](https://github.com/tempestwf/tempest-tools-skeleton)
 
-The simplest way to deal with contexts is put them at the top level key in a config, and then reference that top-level key in the route that will be accessing the Scribe components in question.
+The simplest way to deal with contexts is put them as a top-level key in a config, and then reference that top-level key in the route that will be accessing the Scribe components in question.
 
 For instance, this config for a Role Entity has 3 contexts (default, superAdmin, testing):
 
@@ -85,7 +85,7 @@ public function getTTConfig(): array
 
 ```
 
-You then would specify which context should be used for any given route:
+You then would specify which context should be used for any given route, by setting it in your routes config:
 
 ```
 $api->version(
@@ -115,7 +115,7 @@ Anywhere you can put a value in a Scribe config you could instead use an ArrayEx
 
 *Reference anything in the shared array helper via a path -- allowing entries in your config that point to other data you have stored.
 *Return strings based on a template -- the template uses path placeholders to reference other data in your shared array helper.
-*Return the result of a Closure -- any array value can be the result of a Closure, allowing you to process at runtime what the value of the array key should be. Closures are automatically passed a wealth of data allowing your code to make well informed decisions about what data to return.
+*Return the result of a Closure -- any array value can be the result of a Closure, allowing you to process at runtime what the value of the array key should be. Closures are automatically passed a wealth of data allowing your code to make well-informed decisions about what data to return.
 
 For a guide on ArrayExpressions see the Tempest Tools Common docs:
 
@@ -125,6 +125,8 @@ For a guide on ArrayExpressions see the Tempest Tools Common docs:
 
 When you use an ArrayExpression to reference a "path", you will be setting up your Scribe configs to read data from a shared ArrayObject which your Scribe components share.
 
+Think of this as a very simple place to store information about the state of your application, that can be referenced from anywhere within the Scribe stack.
+
 These objects provide normalized data about the current request and act as a simple conduit for storage of information that multiple Scribe Components (Such as the Controler, the Repositories, and Entities) will need to be able to access.
 
 The shared ArrayObjects are by default populated by a Middleware you apply to the route, but custom data can be stored there as well.
@@ -133,6 +135,7 @@ See the Tempest Tools Common Docs for more details:
 
 [ArrayHelpers](https://github.com/tempestwf/tempest-tools-common/wiki/ArrayHelpers)
 [Laravel-Request-Extractor-Documentation](https://github.com/tempestwf/tempest-tools-common/wiki/Laravel-Request-Extractor-Documentation)
+
 # Descriptive Array Keys
 
 In some of the configs in Scribe, you will find that the key for entry in the array is simply descriptive.
@@ -147,7 +150,7 @@ For instance here is an example of a key used from a config that builds a query 
 
 The key "standardSelect" is just a note to the developer about what this part of the query is for.
 
-It has an important second use however, it means that when you extend this config block you can override that piece of the config. For instance, you could disable that part of the select all together:
+It has an important second use however, it means that when you extend this config block you can override that piece of the config. For instance, you could disable that part of the select all together (note, the following examples would use an "extends" key in the config to extend another part of the configuratio:
 
 ```
 'select'=>[
@@ -204,6 +207,8 @@ Permissive settings are always assumed to be "true" unless you specify other wor
 ]
 ```
 
+Note that `permissive=>true` is automatically assumed, so the above block didn't need to set it implicitly.
+
 # Settings blocks
 
 In the Scribe configs, in many places, you can put a block with a key of "settings". In settings 4 optional sub-blocks can generally be placed:
@@ -211,11 +216,13 @@ In the Scribe configs, in many places, you can put a block with a key of "settin
 
 ## Closure
 
-A "closure" key should contain a closure. This closure should be called to verify if the required action should take place. Return false from the closure and an exception will automatically be thrown stopping the execution of the request.
+A "closure" property should contain a closure. This closure should be called to verify if the required action should take place. Return false from the closure and an exception will automatically be thrown stopping the execution of the request.
 
-Use this for custom validation/verification rules that need to be custom and can't go in the validator.
+Use this for custom validation/verification rules that need to be customized to the point they can't go in the validator.
 
 Closures are passed a wealth of data they can use to make their decisions. A separate section of this documentation will explain what closures defined in different places will receive as arguments to make their decisions.
+
+[Using-Scibes-Mutators-and-Closures](https://github.com/tempestwf/tempest-tools-scribe/wiki/Using-Scibes-Mutators-and-Closures)
 
 Here is a closure that returns false every time:
 
@@ -255,5 +262,5 @@ Example -- no create actions allowed:
 ```
 # More Reading
 
-These are the configuration concepts that you will see in more than 1 type of Scribe config, however more specific configuration concepts can be found through out the documentation relating to different types of configurations.
+These are the configuration concepts that you will see in more than 1 type of Scribe config, however more specific configuration concepts can be found throughout the documentation relating to different types of configurations.
 
