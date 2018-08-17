@@ -4,6 +4,10 @@ Scribe does not need to be used exclusive inside a controller. All pieces of Scr
 
 This section will include examples of using Scribe in custom ways.
 
+## Note
+
+In this guide I just give the signatures for the methods you have to call on the entities/repos. It should be pretty obvious how to then call those methods -- ie calls like: $entity->init('create', $arrayHelper, ['default'], ['default'])
+
 ## Use an Entity by itself:
 
 ### init the entity. 
