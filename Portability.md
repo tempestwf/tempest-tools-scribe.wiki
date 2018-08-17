@@ -4,9 +4,9 @@ Scribe is written with portability in mind. We selected Doctrine 2 as our ORM pa
 
 All components in Scribe are coded to an interface, and the interfaces are required by the classes and traits that Scribe uses instead of requiring concrete classes.
 
-Traits are used for functionality that could be moved to equivalent classes in other frameworks, in order to ensure that portability is as easy as possible.
+Traits are used for functionality that could be moved to equivalent classes in other frameworks, in order to ensure that portability is as easy as possible. The idea being that you could take these traits, and add them to Entities, Repos, and Controllers for other frameworks.
 
-Additionally, most the logic is encapsulated in helper classes, so that logic is completely independent of any other classes.
+Additionally, most of the logic is encapsulated in helper classes, so that logic is completely independent of any other classes, and can be reused elsewhere with ease.
 
 Wrapper classes are used anywhere that a framework specific class needs to be accessed. Using wrapper classes in this manner allows those classes to be coded to an interface and therefore be exchangeable with wrappers that work with other frameworks.
 
