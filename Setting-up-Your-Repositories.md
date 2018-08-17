@@ -1,3 +1,5 @@
+# Introduction
+
 Scribe Repositories work like normal Repositories except they have convenience features managed by their config which enable automatically leveraging Scribe Entities, and building extendable queries based on the config.
 
 Here are some of the features of Scribe Repositories:
@@ -29,8 +31,7 @@ public function getTTConfig(): array
 {
 	return [
 		'default'=>[
-			'read'=>[
-			]
+			'read'=>[]
 		],
 	];
 }
@@ -55,13 +56,13 @@ The only mode that truly needs to be managed in the Repository config is "read".
 
 This block only goes in the "read" mode.
 
-The query block contains an array that describes a mysql query that will be executed through Doctrine. These query blocks are generally used for the base query for index action requests.
+The query block contains an array that describes a SQL query that will be executed through Doctrine (generally written in DQL). These query blocks are generally used for the base query for index action requests.
 
 Since the query blocks are extendable and context-sensitive, you can use these blocks to build queries that extend one another to prevent any query logic ever needing to be repeated.
 
 The following sections describe the way to build a query inside of the query block of a config for a context.
 
-It should be noted that in all the sections of the query the keys are arbitrary names. The purpose and usefulness of these names is described here:
+It should be noted that in all the sections of the query the keys are arbitrary names. The purpose and usefulness of these names are described here:
 
 [descriptive-array-keys](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#descriptive-array-keys)
 
@@ -95,7 +96,7 @@ If the "from" block is omitted, then a simple "from" block will be auto-generate
 Here are the different keys that go into a "from" block:
 
 ** *className* -- (string) Class name of the Entity associated with the base table from the query. 
-** *alias* -- (string), // The alias to use in the "from". Tested in: testGeneralQueryBuilding. 
+** *alias* -- (string), The alias to use in the "from". Tested in: testGeneralQueryBuilding. 
 ** *indexBy* -- (string|null, Optional). indexBy functionality of Doctrine. 
 ** *append* -- (boolean|null, Optional, Defaults to false) Whether or not to add as an additional "from", when you want more than 1 from in the query.
 
@@ -105,7 +106,7 @@ Here is a simple example
 'from'=>[
 	'fromTest'=>[
 		'className'=>Artist::class,
-		'alias'=>'t',
+		'alias'=>'a',
 		'indexBy'=>null,
 	]
 ],
@@ -244,11 +245,13 @@ If "sql" is used then Doctrine DBAL query is used instead of an ORM query. Desig
 
 This block controls the cache settings for the query. Here are the keys you can place in it:
 
-** *queryCacheProfile* -- (\Doctrine\DBAL\Cache\QueryCacheProfile|null, Optional). See Doctrine docs for more information. Used only by SQL queries.
+** *queryCacheProfile* -- (\Doctrine\DBAL\Cache\QueryCacheProfile|null, Optional, Defaults to universal settings for the application). See Doctrine docs for more information. Used only by SQL queries.
 ** *useQueryCache* -- (boolean|null, Optional, Defaults to true) Whether or not use query cache with the query. 
 ** *useResultCache* -- (boolean|null, Optional, Defaults to false) Whether or not to use result cache with the query. 
 ** *timeToLive* -- (int|null, Optional) The time to live of the cache. 
 ** *cacheId* -- (string|null, Optional) A cache id to use for the result cache. 
+** *queryCacheDrive* -- (CacheProvider|null, Optional, Defaults to universal settings for the application) A cache driver to use other than the default
+** *resultCacheDriver* -- (CacheProvider|null, Optional, Defaults to universal settings for the application) A cache driver to use other than the default
 
 Here is an example of setting cache settings:
 
