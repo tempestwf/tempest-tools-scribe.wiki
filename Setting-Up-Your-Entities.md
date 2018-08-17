@@ -8,6 +8,10 @@ The additional Entity features are meant to be used with a Scribe extended Repos
 
 The key difference when using Scribe is that your Entities will be automatically accessed by a Scribe Repository, calling the Entities methods to manipulate the Entity, as well as validating what data can be stored on the Entity, and etc.
 
+You also can use the Scribe functionality applied to your entities, outside a repository, however, if you prefer.
+
+[Using-Scribe-without-a-Controller#use-an-entity-by-itself](https://github.com/tempestwf/tempest-tools-scribe/wiki/Using-Scribe-without-a-Controller#use-an-entity-by-itself)
+
 For more information on Contextual Configs see:
 
 [Contextual,-Extendable-Configurations-and-More](https://github.com/tempestwf/tempest-tools-scribe/wiki/Contextual,-Extendable-Configurations-and-More)
@@ -58,13 +62,13 @@ There are 4 modes:
 * **update** -- this means the Entity is being retrieved from the database and modified.
 * **delete** -- this means the Entity is being retrieved from the database and deleted.
 
-Using configuration Extendability the modes can inherit from each other. This is useful because very often you will want the functionality between the modes to match.
+Using configuration Extendability the modes can inherit from each other. This is useful because very often you will want functionality to be shared by more than 1 mode.
 
 ## settings (array, Optional)
 
 The settings key can be applied in 2 places, at the level right below the mode, and or individually on each field.
 
-In order for the settings that are applied at the level just below the mode to be able to run, you need to make you're able to use LifeCycleCallbacks.
+In order for the settings that are applied at the level just below the mode to be able to run, you need to make you're entity is able to use LifeCycleCallbacks.
 
 To do this just add a @ORM\HasLifecycleCallbacks block to your comments above the classname -- like so:
 
@@ -86,7 +90,7 @@ But they also have some Entity only features that are described below:
 
 ## setTo (mixed, Optional)
 
-Used in Entity Configs, setTo blocks are used to set a value to what you specify in the config. For instance, let's say a user is making a request to create a resource that has a field which points to a userId. You could use a setTo block to force the resulting resource to point to a different userId than the one specified.
+Used in Entity Configs, setTo blocks are used to set a value of the field to what you specify in the config. For instance, let's say a user is making a request to create a resource that has a field which points to a userId. You could use a setTo block to force the resulting resource to point to a different userId than the one specified.
 
 If placed in the settings block right below the mode key then setTo should be an array where the keys relate to the field names that will have their values set.
 
@@ -116,6 +120,8 @@ Here is an example of setTo used on a field:
 
 Enforce blocks are used to validate user input, to make sure what they entered matches with what you want them to have entered. It is a bit like setTo except instead of overriding what the user entered it throws an exception (which is preferred, because it doesn't lead to unexpected results the way that the setTo feature can).
 
+Note that validation block can also be used for equivalent functionality in many circumstances. I recommend using "enforce" when you want to use a closure to validate a value, and the validation block the rest of the time.
+
 If the enforce setting is applied to a field on an Entity that is an association, instead of a scalar value, an array should be used. This array will compare each key in the array to the values which are attempting to be set on the association.
 
 When enforce is placed on setting block that is right below a mode key, then an array should also be used. This array will have each key in the array compared to the values being set to fields on the Entity in order to verify that they are correct.
@@ -130,7 +136,7 @@ Example -- name passed to a field must be foo:
 ```
 
 
-Example -- name passed to an association must be foo:
+Example -- name passed to an association must be foo (for instance, if this settings block were placed on a association config, then the name passed to that association using chaining, must be foo):
 
 ```
 'settings'=>[
@@ -152,7 +158,7 @@ Example -- name set on the Entity must be foo:
 
 ## validate (array, Optional)
 
-Validation rules for the entity can be placed here. These rules be run before the Entity is persisted to the database.
+Validation rules for the entity can be placed here. These rules are run before the Entity is persisted to the database.
 
 By default, this functionality works just like Laravel validators (because it is default powered by it under the hood).
 
@@ -164,7 +170,7 @@ Validation blocks have the following subkeys:
 
 * **fields** -- (Optional, Linear Array|null) this is a list of fields on the Entity that will be validated. If omitted (which is recommended) the keys placed on the rules block will be internally copied to act as the fields list.
 * **rules** -- (Associative Array) this is a list of field names as keys, with the Laravel validator options stored as the values of the array.
-* **messages** -- (Optional, Associative Array) this is a list of custom validator messages, see the Laravel validation documentation in the "Customizing The Error Messages" section for more details.
+* **messages** -- (Optional, Associative Array) this is a list of custom validator messages, see the Laravel validation documentation in the "Customizing The Error Messages" section for more details. [customizing-the-error-messages](https://laravel.com/docs/5.6/validation#customizing-the-error-messages)
 * **customAttributes** -- (Optional, Associative Array|null) this is a list of custom attributes, see the Laravel validation documentation in the "Specifying Custom Attributes In Language Files" section for more details.
 
 A simple example might look like this:
@@ -187,14 +193,16 @@ This block goes at the level just below the mode key. In this block you specify 
 
 This lets you control exactly what data can come back automatically from your requests and how it's displayed.
 
-Every key in the block corresponds to a key that will be returned in the array. If the value is just an array, then a getter will be called on the on the Entity, for a field that matches the name of the key given (IE: a key of name, would call getName()), the value returned will be the value displayed in the resulting array returned from the transformer.
+Use these settings to make sure that information the front end needs to know about is returned from each PUT, POST and DELETE request, while also making sure no sensitive information is returned.
+
+Every key in the block corresponds to a key that will be returned in the array. If the value is just an array, then a getter will be called on the on the Entity, for a field that matches the name of the key given (IE: a key of "name", would call "getName()"), the value returned will be the value displayed in the resulting array returned from the transformer.
 
 You may set the following keys inside of a toArray block to further modify the toArray transformation behavior.
 
-* **type** -- (Optional, may be: "get" | "literal" | null>, Defaults to "get") If "get" then the key is a property but we get it by calling get<Property name>. If 'literal' then a value key must be included, the value key may be a closure that returns a value or a static value.
-* **value** -- (Optional, mixed|null) The value to set the key to if it's literal, a closure or array expression closure may be used.
+* **type** -- (Optional, may be: "get" | "literal" | null>, Defaults to "get") If "get" then the key is a property but we get it by calling get<Property name>. If 'literal' then a value key must be included, the value property may be a closure that returns a value or a static value. Use 'literal' to return custom data, that doesn't correspond directly to properties of the entity.
+* **value** -- (Optional, mixed|null) The value to set the return to if it's 'literal', a closure or array expression closure may be used.
 * **format** -- (Optional, string|null) Format used if this is a date time field. By default sql date format is used.
-* **allowLazyLoad** (Optional, boolean|null, Defaults to false) If true then when a collection is encountered that isn't loaded, during the course of calling a get method, it will be lazy loaded from the db. Be careful because this can cause huge amounts of load if used without caution.
+* **allowLazyLoad** (Optional, boolean|null, Defaults to false) If true then when a collection is encountered that isn't loaded, during the course of calling a get method, it will be lazy loaded from the db. Be careful because this can cause large amounts of load if used without caution.
 
 A basic toArray block used to use getters for each field on an Entity might look like the following:
 
@@ -222,9 +230,9 @@ The value of each key is boolean as to whether or not the assign type is allowed
 * **set** -- (Optional, boolean|null, Defaults to permissive setting) set<fieldname> method allowed or not. 
 * **add** -- (Optional, boolean|null, Defaults to permissive setting) add<fieldname> method allowed or not. 
 * **remove** -- (Optional, boolean|null, Defaults to permissive setting) remove<fieldname> method allowed or not. Tested in: testChainRemove
-* **setSingle** -- (Optional, boolean|null, Defaults to permissive setting) set<fieldname> method allowed or not. Works like set but changes pluralized field names to singular.
-* **addSingle** -- (Optional, boolean|null, Defaults to permissive setting) add<fieldname> method allowed or not. Works like add but changes pluralized field names to singular. 
-* **removeSingle** -- (Optional, boolean|null, Defaults to permissive setting) remove<fieldname> method allowed or not. Works like remove but changes pluralized field names to singular. 
+* **setSingle** -- (Optional, boolean|null, Defaults to permissive setting) set<fieldname> method allowed or not. Works like set but changes pluralized field names to singular. For information on when you would use this vs "set" see the "addSingle" entry.
+* **addSingle** -- (Optional, boolean|null, Defaults to permissive setting) add<fieldname> method allowed or not. Works like add but changes pluralized field names to singular. Generally, this is used if you have a field called something like: "users" but a method name to add a user called "addUser". 
+* **removeSingle** -- (Optional, boolean|null, Defaults to permissive setting) remove<fieldname> method allowed or not. Works like remove but changes pluralized field names to singular. For information on when you would use this vs "set" see the "addSingle" entry.
 * **null** -- (Optional, boolean|null, Defaults to the permissive setting) null assign types tell the system not to assign the entity that is manipulated. This is useful when an entity is already associated with another entity, but you want to interact with that entity any way without calling add or remove methods on the parent entity. Whether or not having no assign type is allowed.
 * **setNull** -- (Optional, boolean|null, Defaults to permissive setting) This assign type sets a field to null.
 
@@ -242,6 +250,8 @@ Example -- a simple assign block might look like this:
 ### chain (array, Optional)
 
 This block is assigned to associations in order to dictate what kind of chain type as allowed. A chain type refers to whether or not the request from the front end can create, read, update or delete entities accessed through this association as part of the same request.
+
+Read more about chaining here: [key-features](https://github.com/tempestwf/tempest-tools-scribe/wiki#key-features)
 
 The keys in the block related to the 4 chain types (create, read, update, delete) and a boolean value whether or not that chain type is allowed.
 
