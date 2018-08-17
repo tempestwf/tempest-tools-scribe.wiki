@@ -43,13 +43,13 @@ public function getTTConfig(): array
 }
 ```
 
-This will make an entity that is up for anything when the default context.
+This will make an entity that is up for anything when the default context is called.
 
 For info on how contexts work and how to build more functionality into your entities see here:
 
 [Setting-Up-Your-Entities](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities)
 
-If you want to make building your entities as painless as possible I recommend the Skipper project:
+If you want to make building your entities as painlessly as possible I recommend the Skipper project:
 
 [www.skipper18.com](https://www.skipper18.com/en/frameworks/doctrine2)
 
@@ -115,17 +115,15 @@ This is a controller config that is up for anything.
 
 Lastly, you will need routes.
 
-Routes are normal routes (using dingo in the skeleton). 
+Routes are normal routes (using Dingo when done in the skeleton). 
 
 You will need to use the Tempest Tools Extractor on the route:
 
 [Laravel-Request-Extractor-Documentation](https://github.com/tempestwf/tempest-tools-common/wiki/Laravel-Request-Extractor-Documentation)
 
-You will also need to use the Scribe PrimeController Middleware.
-
 In order to use Scribe functionality on your routes, you will need to use the PrimeController Middleware.
 
-You must add the Middleware to your Kernel.php in order to use it:
+You must add the Middleware to your Kernel.php in order to use it (handled for you in the skeleton):
 
 \app\Http\Kernel.php
 
@@ -177,5 +175,9 @@ For detailed instructions on setting up your routes see here:
 By default all Scribe functionality is wide open to allow the front end to make any request they want, so once you have finished this quick start guide you have a prototype your frontend team can start using for their development.
 
 One thing you may need to do however is some index queries to your repository configs to make sure the frontend is receiving the data you expect them too.
+
+Described here:
+
+[Setting-up-Your-Repositories](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Repositories)
 
 Now you can refine the rules and behaviors as you need.
