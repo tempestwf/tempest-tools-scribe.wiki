@@ -144,3 +144,26 @@ Now you can call the convenience methods on the repository for create, read, upd
 ```
 
 
+### Example
+
+In the skeleton, we use an event listener to change a person's passwords, if they used a password reset link.
+
+The relivant piece of the code to this example is as follows:
+```
+$userRepo = $this->getEm()->getRepository(User::class);
+$userRepo->init($entity->getArrayHelper(), ['admin'], ['admin']);
+$userRepo->update(
+	[
+		[
+			'id' => $user->getId(),
+			'password' => $k['frontEndOptions']['password']
+		],
+	], ['flush' => false], ['simplifiedParams' => true]
+);
+```
+
+You see here that we use the repo to update the password. Since this already running inside a Tempest Tools standard flow, it doesn't need to flush again (in fact we find that additional flushes can trigger bugs with Doctrine), so we pass a `'flush' => false` option.
+
+What is important to note here is that we call init on the repo with an arrayHelper that we have previously used for this requestion, we are setting the context to be "admin", with no fallback, and then we call the update method using simplified params, to change the password on the repo.
+
+This will trigger the validation options stored on the entity to ensure that the password is propperly formated, and all other Scribe related functionality on the Entity and Repo.
