@@ -8,25 +8,25 @@ This guide will walk you through step by step creating an endpoint. At the end o
 
 ## 2. Improve your Entity. Follow the [Setting Up Your Entities](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities) guide see all the options.
 
-A. Make sure all the appropriate [Contexts](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#contextual-config) are set up.
+ A. Make sure all the appropriate [Contexts](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#contextual-config) are set up.
 
-B. Make sure all your [inheritance](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#extendability) is set up between the contexts.
+ B. Make sure all your [inheritance](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#extendability) is set up between the contexts.
 
-C. Make sure all your permissions are in place.
+ C. Make sure all your permissions are in place.
 
-i. Make sure your configuration blocks account for [Modes](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#modes)
+  i. Make sure your configuration blocks account for [Modes](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#modes)
 
-ii. Make sure that the right mode/context combo has the correct [allowed](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#allowed) blocks.
+  ii. Make sure that the right mode/context combo has the correct [allowed](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#allowed) blocks.
 
-iii. Make sure that your [permissive permissions ](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#permissive-permissions) are set up right.
+  iii. Make sure that your [permissive permissions ](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#permissive-permissions) are set up right.
 
-iv. Add any [enforcement](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#enforce-mixed-optional) rules if needed.
+  iv. Add any [enforcement](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#enforce-mixed-optional) rules if needed.
 
-v. Put in any [input validation](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#validate-array-optional) rules are in place.
+  v. Put in any [input validation](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#validate-array-optional) rules are in place.
 
-vi. Add in any [assignment](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#assign-array-optional) rules if needed.
+  vi. Add in any [assignment](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#assign-array-optional) rules if needed.
 
-vii. Add in any [chaining](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#chain-array-optional) rules if needed.
+  vii. Add in any [chaining](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#chain-array-optional) rules if needed.
 
-viii. Put in any custom [closures](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#closure) for validation if needed
+  viii. Put in any custom [closures](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#closure) for validation if needed
 
