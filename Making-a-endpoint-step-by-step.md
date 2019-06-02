@@ -42,7 +42,7 @@ G. Put in any [event listeners](https://github.com/tempestwf/tempest-tools-scrib
 
 H. If you want your entity to automatical send messages to users use [raven](https://github.com/tempestwf/tempest-tools-raven/wiki/Adding-notifications-to-a-Scribe-config).
 
-### 3. Improve your repository
+### 3. Improve your repository by following the [repository guide](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Repositories#options).
 
 A. Set up your [Contexts](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#contextual-config).
 
@@ -57,3 +57,19 @@ E. Make sure [permissions](https://github.com/tempestwf/tempest-tools-scribe/wik
 F. Add any [options](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Repositories#options) if needed.
 
 G. Add any needed [event listeners](https://github.com/tempestwf/tempest-tools-scribe/wiki/Using-Scribes-Event-Driven-Design#repository-events).
+
+### Improve your controller using the [controller guide](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Controllers).
+
+A. Make sure all the appropriate [Contexts](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#contextual-config) are set up.
+
+B. Make sure all your [inheritance](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#extendability) is set up between the contexts.
+
+C. Make sure your configuration blocks account for [Modes](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Controllers#config-modes)
+
+D. Set up [transaction level](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Controllers#transaction-boolean-default-to-false) if needed.
+
+E. Set up [overrides](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Controllers#overrides-array-optional) if needed. (this is used to override settings on the repo level if needed).
+
+G. Set up your [transformer settings](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Controllers#transformersettings-array-optional) if needed. (this is used changing the settings of the entity transformer code)
+
+H. Set up your [resource id conversion](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Controllers#resourceidconversion-array-optional) if needed. (this is used for taking url placeholders, and converting them to query placeholders)
