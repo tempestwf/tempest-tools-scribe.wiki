@@ -1,6 +1,6 @@
 # Introduction
 
-This section will serve as a checklist for everything you might do while setting up an endpoint, with links the appropriate documentation. Please keep in mind that generally, you will not have to do all the steps, or even a high number of them to make an endpoint, but all steps are listed (including the optional ones) for posterity.
+This section will serve as a checklist for everything you might do while setting up an endpoint, with links the appropriate documentation. **Please keep in mind that generally, you will not have to do all the steps, or even a high number of them to make an endpoint, but all steps are listed (including the optional ones) for posterity.** Optional steps are in _italics_.
 
 ### 1. Follow the [Quick Start Rapid Prototyping](https://github.com/tempestwf/tempest-tools-scribe/wiki/Quick-Start---Rapid-Prototyping) guide.
 
@@ -12,31 +12,48 @@ A. Make sure all the appropriate [Contexts](https://github.com/tempestwf/tempest
 
 B. Make sure all your [inheritance](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#extendability) is set up between the contexts.
 
-C. Make sure all your permissions are in place.
+C. Make sure your configuration blocks account for [Modes](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#modes)
 
-i. Make sure your configuration blocks account for [Modes](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#modes)
+D. Make sure all your permissions are in place.
 
-ii. Make sure that the right mode/context combo has the correct [allowed](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#allowed) blocks.
+i. Make sure that the right mode/context combo has the correct [allowed](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#allowed) blocks.
 
-iii. Make sure that your [permissive permissions ](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#permissive-permissions) are set up right.
+ii. Make sure that your [permissive permissions ](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#permissive-permissions) are set up right.
 
-iv. Add any [enforcement](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#enforce-mixed-optional) rules if needed.
+iii. Add any [enforcement](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#enforce-mixed-optional) rules if needed.
 
-v. Put in any [input validation](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#validate-array-optional) rules are in place.
+iv. Put in any [input validation](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#validate-array-optional) rules are in place.
 
-vi. Add in any [assignment](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#assign-array-optional) rules if needed.
+v. Add in any [assignment](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#assign-array-optional) rules if needed.
 
-vii. Add in any [chaining](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#chain-array-optional) rules if needed.
+vi. Add in any [chaining](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#chain-array-optional) rules if needed.
 
-viii. Put in any custom [closures](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#closure) for validation if needed
+vii. Put in any custom [closures](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#closure) for validation if needed
 
-D. Put in content substitution rules if needed on your entity.
+E. Put in content substitution rules if needed on your entity.
 
 i. Put in simple [substitution](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#setto-mixed-optional) rules if needed
 
-ii. Put in [Mutators](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#mutate) if needed
+ii. Put in [mutators](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#mutate) if needed
 
-E. Define what will be returned when a [standard transformation](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#toarray-array-optional) of the entity is run to return it to the frontend if needed.
+F. Define what will be returned when a [standard transformation](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-Up-Your-Entities#toarray-array-optional) of the entity is run to return it to the frontend if needed.
 
-F. Put in any [event listeners](https://github.com/tempestwf/tempest-tools-scribe/wiki/Using-Scribes-Event-Driven-Design#entity-events) for the entity if needed
+G. Put in any [event listeners](https://github.com/tempestwf/tempest-tools-scribe/wiki/Using-Scribes-Event-Driven-Design#entity-events) for the entity if needed
 
+H. If you want your entity to automatical send messages to users use [raven](https://github.com/tempestwf/tempest-tools-raven/wiki/Adding-notifications-to-a-Scribe-config).
+
+### 3. Improve your repository
+
+A. Set up your [Contexts](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#contextual-config).
+
+B. Set up your [modes](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Repositories#config-modes) blocks in the config.
+
+C. Make sure all your [inheritance](https://github.com/tempestwf/tempest-tools-scribe/wiki/Key-Configuration-Concepts#extendability) is set up between the contexts.
+
+D. Set up your [query blocks](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Repositories#query-block-array-optional) for read operations.
+
+E. Make sure [permissions](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Repositories#permissions-block-array-optional) are set up for what a user can do in terms of filtering and ordering the results
+
+F. Add any [options](https://github.com/tempestwf/tempest-tools-scribe/wiki/Setting-up-Your-Repositories#options) if needed.
+
+G. Add any needed [event listeners](https://github.com/tempestwf/tempest-tools-scribe/wiki/Using-Scribes-Event-Driven-Design#repository-events).
